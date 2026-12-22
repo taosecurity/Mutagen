@@ -6903,5 +6903,8 @@
       <DependentUpon>LegendaryItem.xml</DependentUpon>
     </Compile>
     <Compile Include="StarfieldGameModule_Generated.cs" />
+    <Compile Include="Records\Major Records\NavigationMapTraversal_Generated.cs">
+      <DependentUpon>NavigationMeshInfoMap.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>
