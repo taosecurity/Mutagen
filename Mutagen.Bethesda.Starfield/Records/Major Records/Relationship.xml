@@ -9,8 +9,9 @@
           <FormLink name="Parent" refName="Npc" />
           <FormLink name="Child" refName="Npc" />
           <Enum name="Rank" enumName="Relationship.RankType" byteLength="1" />
-          <ByteArray name="Unused" byteLength="2" nullable="false" />
+          <UInt16 name="Unused" />
           <Enum name="Flags" enumName="Relationship.Flag" byteLength="1" />
+          <!-- Starfield has no association type (ASTP) class here, so this links any record -->
           <FormLink name="AssociationType" refName="StarfieldMajorRecord" />
         </Fields>
       </Data>

@@ -15,7 +15,6 @@ partial class Relationship
         Archnemesis,
     }
 
-    // Starfield has no association type class here, so AssociationType links any record
     [Flags]
     public enum Flag
     {

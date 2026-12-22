@@ -116,15 +116,7 @@ namespace Mutagen.Bethesda.Starfield
         public Relationship.RankType Rank { get; set; } = default(Relationship.RankType);
         #endregion
         #region Unused
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MemorySlice<Byte> _Unused = new byte[2];
-        public MemorySlice<Byte> Unused
-        {
-            get => _Unused;
-            set => this._Unused = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        ReadOnlyMemorySlice<Byte> IRelationshipGetter.Unused => this.Unused;
+        public UInt16 Unused { get; set; } = default(UInt16);
         #endregion
         #region Flags
         public Relationship.Flag Flags { get; set; } = default(Relationship.Flag);
@@ -855,7 +847,7 @@ namespace Mutagen.Bethesda.Starfield
         new IFormLink<INpcGetter> Parent { get; set; }
         new IFormLink<INpcGetter> Child { get; set; }
         new Relationship.RankType Rank { get; set; }
-        new MemorySlice<Byte> Unused { get; set; }
+        new UInt16 Unused { get; set; }
         new Relationship.Flag Flags { get; set; }
         new IFormLink<IStarfieldMajorRecordGetter> AssociationType { get; set; }
     }
@@ -889,7 +881,7 @@ namespace Mutagen.Bethesda.Starfield
         IFormLinkGetter<INpcGetter> Parent { get; }
         IFormLinkGetter<INpcGetter> Child { get; }
         Relationship.RankType Rank { get; }
-        ReadOnlyMemorySlice<Byte> Unused { get; }
+        UInt16 Unused { get; }
         Relationship.Flag Flags { get; }
         IFormLinkGetter<IStarfieldMajorRecordGetter> AssociationType { get; }
 
@@ -1175,7 +1167,7 @@ namespace Mutagen.Bethesda.Starfield
             item.Parent.Clear();
             item.Child.Clear();
             item.Rank = default(Relationship.RankType);
-            item.Unused = new byte[2];
+            item.Unused = default(UInt16);
             item.Flags = default(Relationship.Flag);
             item.AssociationType.Clear();
             base.Clear(item);
@@ -1303,7 +1295,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.Parent = item.Parent.Equals(rhs.Parent);
             ret.Child = item.Child.Equals(rhs.Child);
             ret.Rank = item.Rank == rhs.Rank;
-            ret.Unused = MemoryExtensions.SequenceEqual(item.Unused.Span, rhs.Unused.Span);
+            ret.Unused = item.Unused == rhs.Unused;
             ret.Flags = item.Flags == rhs.Flags;
             ret.AssociationType = item.AssociationType.Equals(rhs.AssociationType);
             base.FillEqualsMask(item, rhs, ret, include);
@@ -1388,7 +1380,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if (printMask?.Unused ?? true)
             {
-                sb.AppendLine($"Unused => {SpanExt.ToHexString(item.Unused)}");
+                sb.AppendItem(item.Unused, "Unused");
             }
             if (printMask?.Flags ?? true)
             {
@@ -1474,7 +1466,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((equalsMask?.GetShouldTranslate((int)Relationship_FieldIndex.Unused) ?? true))
             {
-                if (!MemoryExtensions.SequenceEqual(lhs.Unused.Span, rhs.Unused.Span)) return false;
+                if (lhs.Unused != rhs.Unused) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Relationship_FieldIndex.Flags) ?? true))
             {
@@ -1741,7 +1733,7 @@ namespace Mutagen.Bethesda.Starfield
             }
             if ((copyMask?.GetShouldTranslate((int)Relationship_FieldIndex.Unused) ?? true))
             {
-                item.Unused = rhs.Unused.ToArray();
+                item.Unused = rhs.Unused;
             }
             if ((copyMask?.GetShouldTranslate((int)Relationship_FieldIndex.Flags) ?? true))
             {
@@ -1970,9 +1962,7 @@ namespace Mutagen.Bethesda.Starfield
                     writer,
                     item.Rank,
                     length: 1);
-                ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Write(
-                    writer: writer,
-                    item: item.Unused);
+                writer.Write(item.Unused);
                 EnumBinaryTranslation<Relationship.Flag, MutagenFrame, MutagenWriter>.Instance.Write(
                     writer,
                     item.Flags,
@@ -2078,7 +2068,8 @@ namespace Mutagen.Bethesda.Starfield
                     item.Rank = EnumBinaryTranslation<Relationship.RankType, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
                         length: 1);
-                    item.Unused = ByteArrayBinaryTranslation<MutagenFrame, MutagenWriter>.Instance.Parse(reader: dataFrame.SpawnWithLength(2));
+                    if (dataFrame.Remaining < 2) return null;
+                    item.Unused = dataFrame.ReadUInt16();
                     if (dataFrame.Remaining < 1) return null;
                     item.Flags = EnumBinaryTranslation<Relationship.Flag, MutagenFrame, MutagenWriter>.Instance.Parse(
                         reader: dataFrame,
@@ -2178,7 +2169,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Unused
         private int _UnusedLocation => _DATALocation!.Value.Min + 0x9;
         private bool _Unused_IsSet => _DATALocation.HasValue;
-        public ReadOnlyMemorySlice<Byte> Unused => _Unused_IsSet ? _recordData.Span.Slice(_UnusedLocation, 2).ToArray() : ReadOnlyMemorySlice<byte>.Empty;
+        public UInt16 Unused => _Unused_IsSet ? BinaryPrimitives.ReadUInt16LittleEndian(_recordData.Slice(_UnusedLocation, 2)) : default(UInt16);
         #endregion
         #region Flags
         private int _FlagsLocation => _DATALocation!.Value.Min + 0xB;

@@ -5,7 +5,10 @@ using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
 using Mutagen.Bethesda.Starfield;
 using Mutagen.Bethesda.Testing.AutoData;
+using Mutagen.Bethesda.Tests;
 using Noggog;
+using Noggog.IO;
+using Noggog.WorkEngine;
 using Shouldly;
 using Xunit;
 
@@ -34,7 +37,7 @@ public class RelationshipTests
             .WithFileSystem(fileSystem)
             .Write();
 
-        var bytes = AddRelationship(fileSystem.File.ReadAllBytes(path));
+        var bytes = AddRelationship(fileSystem.File.ReadAllBytes(path), RelationshipData());
         fileSystem.File.WriteAllBytes(path, bytes);
 
         using var overlay = StarfieldMod.Create(StarfieldRelease.Starfield)
@@ -115,8 +118,73 @@ public class RelationshipTests
         }
     }
 
-    // A RELA group at the end of the file, and the header record count grown to match
-    private static byte[] AddRelationship(byte[] original)
+    // A copy must hold a whole DATA, or the fields after the missing part shift
+    [Theory, MutagenModAutoData(GameRelease.Starfield)]
+    public void RelationshipWithoutDataIsWrittenWithEmptyData(
+        IFileSystem fileSystem,
+        DirectoryPath existingDirectory,
+        DirectoryPath existingRewriteDirectory,
+        StarfieldMod mod)
+    {
+        mod.GetNextFormKey();
+        mod.Messages.AddNew();
+
+        var path = new ModPath(mod.ModKey, Path.Combine(existingDirectory, mod.ModKey.FileName));
+        mod.BeginWrite
+            .ToPath(path)
+            .WithNoLoadOrder()
+            .WithFileSystem(fileSystem)
+            .Write();
+
+        var original = fileSystem.File.ReadAllBytes(path);
+        fileSystem.File.WriteAllBytes(path, AddRelationship(original, data: null));
+        var expected = AddRelationship(original, new byte[16]);
+
+        using var overlay = StarfieldMod.Create(StarfieldRelease.Starfield)
+            .FromPath(path)
+            .WithNoLoadOrder()
+            .WithFileSystem(fileSystem)
+            .Construct();
+        var imported = StarfieldMod.Create(StarfieldRelease.Starfield)
+            .FromPath(path)
+            .WithNoLoadOrder()
+            .WithFileSystem(fileSystem)
+            .Mutable()
+            .Construct();
+
+        var rewritePath = new ModPath(mod.ModKey, Path.Combine(existingRewriteDirectory, mod.ModKey.FileName));
+        foreach (var source in new IStarfieldModGetter[] { overlay, imported })
+        {
+            source.BeginWrite
+                .ToPath(rewritePath)
+                .WithNoLoadOrder()
+                .WithFileSystem(fileSystem)
+                .Write();
+            fileSystem.File.ReadAllBytes(rewritePath).ShouldBe(expected);
+        }
+    }
+
+    // The passthrough test moves a group missing from its list to the end of the file
+    [Fact]
+    public void PassthroughExpectsRelationshipsAfterEquipTypes()
+    {
+        using var dataFolder = TempFolder.Factory();
+        var order = new StarfieldPassthroughTest(
+                new PassthroughTestParams
+                {
+                    WorkDropoff = new InlineWorkDropoff(),
+                    Target = { Path = Path.Combine(dataFolder.Dir, "Test.esm") },
+                    DataFolder = dataFolder.Dir,
+                },
+                GameRelease.Starfield)
+            .GetAlignmentRules()
+            .TopLevelGroupOrder
+            .ShouldNotBeNull();
+
+        order.IndexOf(new RecordType("RELA")).ShouldBe(order.IndexOf(new RecordType("EQUP")) + 1);
+    }
+
+    private static byte[] RelationshipData()
     {
         var data = new byte[16];
         BinaryPrimitives.WriteUInt32LittleEndian(data.AsSpan(0), 0x810); // parent
@@ -126,9 +194,14 @@ public class RelationshipTests
         data[10] = 0xBB;
         data[11] = 0x81; // Secret, and a bit with no name
         BinaryPrimitives.WriteUInt32LittleEndian(data.AsSpan(12), 0x812); // association type
+        return data;
+    }
 
+    // A RELA group at the end of the file, and the header record count grown to match
+    private static byte[] AddRelationship(byte[] original, byte[]? data)
+    {
         var fields = Field("EDID", Encoding.ASCII.GetBytes("MyRelationship\0"))
-            .Concat(Field("DATA", data))
+            .Concat(data == null ? [] : Field("DATA", data))
             .ToArray();
         var version = BinaryPrimitives.ReadUInt16LittleEndian(original.AsSpan(IndexOf(original, "MESG", 1) + 20));
         var record = new byte[24];
