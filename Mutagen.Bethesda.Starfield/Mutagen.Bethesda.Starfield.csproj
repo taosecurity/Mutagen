@@ -6903,5 +6903,11 @@
       <DependentUpon>LegendaryItem.xml</DependentUpon>
     </Compile>
     <Compile Include="StarfieldGameModule_Generated.cs" />
+    <Compile Include="Records\Major Records\Relationship_Generated.cs">
+      <DependentUpon>Relationship.xml</DependentUpon>
+    </Compile>
+    <Compile Include="Records\Major Records\Relationship.cs">
+      <DependentUpon>Relationship.xml</DependentUpon>
+    </Compile>
   </ItemGroup>
 </Project>
