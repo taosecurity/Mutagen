@@ -91,4 +91,21 @@ public class TraversalReferenceFlagsTests
         traversals[0].Traversal.IsNull.ShouldBe((flags & 4) != 0);
         traversals[0].Unknown.ToArray().ShouldBe(new byte[] { 1, 2, 3, 4, 5, 6, 7, 8 });
     }
+
+    [Theory]
+    [InlineData(1u)]
+    [InlineData(2u)]
+    [InlineData(4u)]
+    [InlineData(5u)]
+    public void NoTraversalBitFollowsAnEditedTraversal(uint flags)
+    {
+        var record = Read(PlacedObjectBytes(flags), overlay: false).DeepCopy();
+        var traversals = record.Traversals!;
+
+        traversals[0].Traversal.SetTo(traversals[1].Traversal.FormKey);
+        WrittenTraversals(record).ShouldBe([.. Entry(flags & ~4u), .. Entry(0)]);
+
+        traversals[0].Traversal.SetToNull();
+        WrittenTraversals(record).ShouldBe([.. Entry(flags | 4), .. Entry(0)]);
+    }
 }
