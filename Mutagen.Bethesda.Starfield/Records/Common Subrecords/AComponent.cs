@@ -79,6 +79,10 @@ public partial class AComponent
         BGSOverlayDesignatedPlacementInfo_Component,
         BGSAdaptiveTriggerData_Component,
         BGSQualityUpgrade_Component,
+        /// <summary>
+        /// A component whose BFCB name is empty
+        /// </summary>
+        Unnamed,
     }
 
     public static bool TryCreateFromBinary(
@@ -101,6 +105,8 @@ public partial class AComponent
         var componentType = GetComponentType(bfcb);
         switch (componentType)
         {
+            case ComponentType.Unnamed:
+                return UnnamedComponent.CreateFromBinary(frame, translationParams);
             case ComponentType.BGSAnimationGraph_Component:
                 return AnimationGraphComponent.CreateFromBinary(frame, translationParams);
             case ComponentType.BGSAttachParentArray_Component:
@@ -240,7 +246,8 @@ public partial class AComponent
 
     public static ComponentType GetComponentType(SubrecordFrame bfcb)
     {
-        return Enum.Parse<ComponentType>(bfcb.AsString(MutagenEncoding._1252));
+        var name = bfcb.AsString(MutagenEncoding._1252);
+        return name.Length == 0 ? ComponentType.Unnamed : Enum.Parse<ComponentType>(name);
     }
 }
 
@@ -281,6 +288,7 @@ partial class AComponentBinaryWriteTranslation
     {
         AComponent.ComponentType type = item switch
         {
+            IUnnamedComponentGetter _ => AComponent.ComponentType.Unnamed,
             IAnimationGraphComponentGetter _ => AComponent.ComponentType.BGSAnimationGraph_Component,
             IAttachParentArrayComponentGetter _ => AComponent.ComponentType.BGSAttachParentArray_Component,
             IActivityTrackerComponentGetter _ => AComponent.ComponentType.BGSActivityTracker,
@@ -352,7 +360,8 @@ partial class AComponentBinaryWriteTranslation
 
         using (HeaderExport.Subrecord(writer, RecordTypes.BFCB))
         {
-            writer.Write(type.ToStringFast(), StringBinaryType.NullTerminate, MutagenEncoding._1252);
+            var name = type == AComponent.ComponentType.Unnamed ? string.Empty : type.ToStringFast();
+            writer.Write(name, StringBinaryType.NullTerminate, MutagenEncoding._1252);
         }
     }
 }
@@ -367,6 +376,8 @@ partial class AComponentBinaryOverlay
         var componentType = AComponent.GetComponentType(stream.GetSubrecord(RecordTypes.BFCB));
         switch (componentType)
         {
+            case AComponent.ComponentType.Unnamed:
+                return UnnamedComponentBinaryOverlay.UnnamedComponentFactory(stream, package);
             case AComponent.ComponentType.BGSAnimationGraph_Component:
                 return AnimationGraphComponentBinaryOverlay.AnimationGraphComponentFactory(stream, package);
             case AComponent.ComponentType.BGSAttachParentArray_Component:
