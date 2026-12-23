@@ -425,17 +425,6 @@ namespace Mutagen.Bethesda.Starfield
         #endregion
 
         #endregion
-        #region FLEE
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private NpcFLEE? _FLEE;
-        public NpcFLEE? FLEE
-        {
-            get => _FLEE;
-            set => _FLEE = value;
-        }
-        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        INpcFLEEGetter? INpcGetter.FLEE => this.FLEE;
-        #endregion
         #region RDSAs
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private ExtendedList<NpcRDSA>? _RDSAs;
@@ -449,6 +438,17 @@ namespace Mutagen.Bethesda.Starfield
         IReadOnlyList<INpcRDSAGetter>? INpcGetter.RDSAs => _RDSAs;
         #endregion
 
+        #endregion
+        #region FLEE
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private NpcFLEE? _FLEE;
+        public NpcFLEE? FLEE
+        {
+            get => _FLEE;
+            set => _FLEE = value;
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        INpcFLEEGetter? INpcGetter.FLEE => this.FLEE;
         #endregion
         #region Keywords
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
@@ -921,8 +921,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.Assistance = initialValue;
                 this.UnknownAIDT = initialValue;
                 this.Packages = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
-                this.FLEE = new MaskItem<TItem, NpcFLEE.Mask<TItem>?>(initialValue, new NpcFLEE.Mask<TItem>(initialValue));
                 this.RDSAs = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NpcRDSA.Mask<TItem>?>>?>(initialValue, []);
+                this.FLEE = new MaskItem<TItem, NpcFLEE.Mask<TItem>?>(initialValue, new NpcFLEE.Mask<TItem>(initialValue));
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(initialValue, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(initialValue, []);
@@ -1020,8 +1020,8 @@ namespace Mutagen.Bethesda.Starfield
                 TItem Assistance,
                 TItem UnknownAIDT,
                 TItem Packages,
-                TItem FLEE,
                 TItem RDSAs,
+                TItem FLEE,
                 TItem Keywords,
                 TItem AttachParentSlots,
                 TItem ObjectTemplates,
@@ -1118,8 +1118,8 @@ namespace Mutagen.Bethesda.Starfield
                 this.Assistance = Assistance;
                 this.UnknownAIDT = UnknownAIDT;
                 this.Packages = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Packages, []);
-                this.FLEE = new MaskItem<TItem, NpcFLEE.Mask<TItem>?>(FLEE, new NpcFLEE.Mask<TItem>(FLEE));
                 this.RDSAs = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NpcRDSA.Mask<TItem>?>>?>(RDSAs, []);
+                this.FLEE = new MaskItem<TItem, NpcFLEE.Mask<TItem>?>(FLEE, new NpcFLEE.Mask<TItem>(FLEE));
                 this.Keywords = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(Keywords, []);
                 this.AttachParentSlots = new MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>(AttachParentSlots, []);
                 this.ObjectTemplates = new MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>(ObjectTemplates, []);
@@ -1218,8 +1218,8 @@ namespace Mutagen.Bethesda.Starfield
             public TItem Assistance;
             public TItem UnknownAIDT;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Packages;
-            public MaskItem<TItem, NpcFLEE.Mask<TItem>?>? FLEE { get; set; }
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, NpcRDSA.Mask<TItem>?>>?>? RDSAs;
+            public MaskItem<TItem, NpcFLEE.Mask<TItem>?>? FLEE { get; set; }
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? Keywords;
             public MaskItem<TItem, IEnumerable<(int Index, TItem Value)>?>? AttachParentSlots;
             public MaskItem<TItem, IEnumerable<MaskItemIndexed<TItem, ObjectTemplate.Mask<TItem>?>>?>? ObjectTemplates;
@@ -1320,8 +1320,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.Assistance, rhs.Assistance)) return false;
                 if (!object.Equals(this.UnknownAIDT, rhs.UnknownAIDT)) return false;
                 if (!object.Equals(this.Packages, rhs.Packages)) return false;
-                if (!object.Equals(this.FLEE, rhs.FLEE)) return false;
                 if (!object.Equals(this.RDSAs, rhs.RDSAs)) return false;
+                if (!object.Equals(this.FLEE, rhs.FLEE)) return false;
                 if (!object.Equals(this.Keywords, rhs.Keywords)) return false;
                 if (!object.Equals(this.AttachParentSlots, rhs.AttachParentSlots)) return false;
                 if (!object.Equals(this.ObjectTemplates, rhs.ObjectTemplates)) return false;
@@ -1414,8 +1414,8 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.Assistance);
                 hash.Add(this.UnknownAIDT);
                 hash.Add(this.Packages);
-                hash.Add(this.FLEE);
                 hash.Add(this.RDSAs);
+                hash.Add(this.FLEE);
                 hash.Add(this.Keywords);
                 hash.Add(this.AttachParentSlots);
                 hash.Add(this.ObjectTemplates);
@@ -1633,11 +1633,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (FLEE != null)
-                {
-                    if (!eval(this.FLEE.Overall)) return false;
-                    if (this.FLEE.Specific != null && !this.FLEE.Specific.All(eval)) return false;
-                }
                 if (this.RDSAs != null)
                 {
                     if (!eval(this.RDSAs.Overall)) return false;
@@ -1649,6 +1644,11 @@ namespace Mutagen.Bethesda.Starfield
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
+                }
+                if (FLEE != null)
+                {
+                    if (!eval(this.FLEE.Overall)) return false;
+                    if (this.FLEE.Specific != null && !this.FLEE.Specific.All(eval)) return false;
                 }
                 if (this.Keywords != null)
                 {
@@ -1969,11 +1969,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                if (FLEE != null)
-                {
-                    if (eval(this.FLEE.Overall)) return true;
-                    if (this.FLEE.Specific != null && this.FLEE.Specific.Any(eval)) return true;
-                }
                 if (this.RDSAs != null)
                 {
                     if (eval(this.RDSAs.Overall)) return true;
@@ -1985,6 +1980,11 @@ namespace Mutagen.Bethesda.Starfield
                             if (item.Specific != null && !item.Specific.All(eval)) return false;
                         }
                     }
+                }
+                if (FLEE != null)
+                {
+                    if (eval(this.FLEE.Overall)) return true;
+                    if (this.FLEE.Specific != null && this.FLEE.Specific.Any(eval)) return true;
                 }
                 if (this.Keywords != null)
                 {
@@ -2315,7 +2315,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                obj.FLEE = this.FLEE == null ? null : new MaskItem<R, NpcFLEE.Mask<R>?>(eval(this.FLEE.Overall), this.FLEE.Specific?.Translate(eval));
                 if (RDSAs != null)
                 {
                     obj.RDSAs = new MaskItem<R, IEnumerable<MaskItemIndexed<R, NpcRDSA.Mask<R>?>>?>(eval(this.RDSAs.Overall), []);
@@ -2331,6 +2330,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                obj.FLEE = this.FLEE == null ? null : new MaskItem<R, NpcFLEE.Mask<R>?>(eval(this.FLEE.Overall), this.FLEE.Specific?.Translate(eval));
                 if (Keywords != null)
                 {
                     obj.Keywords = new MaskItem<R, IEnumerable<(int Index, R Value)>?>(eval(this.Keywords.Overall), []);
@@ -2826,10 +2826,6 @@ namespace Mutagen.Bethesda.Starfield
                             }
                         }
                     }
-                    if (printMask?.FLEE?.Overall ?? true)
-                    {
-                        FLEE?.Print(sb);
-                    }
                     if ((printMask?.RDSAs?.Overall ?? true)
                         && RDSAs is {} RDSAsItem)
                     {
@@ -2848,6 +2844,10 @@ namespace Mutagen.Bethesda.Starfield
                                 }
                             }
                         }
+                    }
+                    if (printMask?.FLEE?.Overall ?? true)
+                    {
+                        FLEE?.Print(sb);
                     }
                     if ((printMask?.Keywords?.Overall ?? true)
                         && Keywords is {} KeywordsItem)
@@ -3223,8 +3223,8 @@ namespace Mutagen.Bethesda.Starfield
             public Exception? Assistance;
             public Exception? UnknownAIDT;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Packages;
-            public MaskItem<Exception?, NpcFLEE.ErrorMask?>? FLEE;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NpcRDSA.ErrorMask?>>?>? RDSAs;
+            public MaskItem<Exception?, NpcFLEE.ErrorMask?>? FLEE;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? Keywords;
             public MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>? AttachParentSlots;
             public MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>? ObjectTemplates;
@@ -3362,10 +3362,10 @@ namespace Mutagen.Bethesda.Starfield
                         return UnknownAIDT;
                     case Npc_FieldIndex.Packages:
                         return Packages;
-                    case Npc_FieldIndex.FLEE:
-                        return FLEE;
                     case Npc_FieldIndex.RDSAs:
                         return RDSAs;
+                    case Npc_FieldIndex.FLEE:
+                        return FLEE;
                     case Npc_FieldIndex.Keywords:
                         return Keywords;
                     case Npc_FieldIndex.AttachParentSlots:
@@ -3592,11 +3592,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Npc_FieldIndex.Packages:
                         this.Packages = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
                         break;
-                    case Npc_FieldIndex.FLEE:
-                        this.FLEE = new MaskItem<Exception?, NpcFLEE.ErrorMask?>(ex, null);
-                        break;
                     case Npc_FieldIndex.RDSAs:
                         this.RDSAs = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NpcRDSA.ErrorMask?>>?>(ex, null);
+                        break;
+                    case Npc_FieldIndex.FLEE:
+                        this.FLEE = new MaskItem<Exception?, NpcFLEE.ErrorMask?>(ex, null);
                         break;
                     case Npc_FieldIndex.Keywords:
                         this.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(ex, null);
@@ -3870,11 +3870,11 @@ namespace Mutagen.Bethesda.Starfield
                     case Npc_FieldIndex.Packages:
                         this.Packages = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
                         break;
-                    case Npc_FieldIndex.FLEE:
-                        this.FLEE = (MaskItem<Exception?, NpcFLEE.ErrorMask?>?)obj;
-                        break;
                     case Npc_FieldIndex.RDSAs:
                         this.RDSAs = (MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NpcRDSA.ErrorMask?>>?>)obj;
+                        break;
+                    case Npc_FieldIndex.FLEE:
+                        this.FLEE = (MaskItem<Exception?, NpcFLEE.ErrorMask?>?)obj;
                         break;
                     case Npc_FieldIndex.Keywords:
                         this.Keywords = (MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>)obj;
@@ -4062,8 +4062,8 @@ namespace Mutagen.Bethesda.Starfield
                 if (Assistance != null) return true;
                 if (UnknownAIDT != null) return true;
                 if (Packages != null) return true;
-                if (FLEE != null) return true;
                 if (RDSAs != null) return true;
+                if (FLEE != null) return true;
                 if (Keywords != null) return true;
                 if (AttachParentSlots != null) return true;
                 if (ObjectTemplates != null) return true;
@@ -4390,7 +4390,6 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
-                FLEE?.Print(sb);
                 if (RDSAs is {} RDSAsItem)
                 {
                     sb.AppendLine("RDSAs =>");
@@ -4409,6 +4408,7 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+                FLEE?.Print(sb);
                 if (Keywords is {} KeywordsItem)
                 {
                     sb.AppendLine("Keywords =>");
@@ -4731,8 +4731,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Assistance = this.Assistance.Combine(rhs.Assistance);
                 ret.UnknownAIDT = this.UnknownAIDT.Combine(rhs.UnknownAIDT);
                 ret.Packages = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Packages?.Overall, rhs.Packages?.Overall), Noggog.ExceptionExt.Combine(this.Packages?.Specific, rhs.Packages?.Specific));
-                ret.FLEE = this.FLEE.Combine(rhs.FLEE, (l, r) => l.Combine(r));
                 ret.RDSAs = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, NpcRDSA.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.RDSAs?.Overall, rhs.RDSAs?.Overall), Noggog.ExceptionExt.Combine(this.RDSAs?.Specific, rhs.RDSAs?.Specific));
+                ret.FLEE = this.FLEE.Combine(rhs.FLEE, (l, r) => l.Combine(r));
                 ret.Keywords = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.Keywords?.Overall, rhs.Keywords?.Overall), Noggog.ExceptionExt.Combine(this.Keywords?.Specific, rhs.Keywords?.Specific));
                 ret.AttachParentSlots = new MaskItem<Exception?, IEnumerable<(int Index, Exception Value)>?>(Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Overall, rhs.AttachParentSlots?.Overall), Noggog.ExceptionExt.Combine(this.AttachParentSlots?.Specific, rhs.AttachParentSlots?.Specific));
                 ret.ObjectTemplates = new MaskItem<Exception?, IEnumerable<MaskItem<Exception?, ObjectTemplate.ErrorMask?>>?>(Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Overall, rhs.ObjectTemplates?.Overall), Noggog.ExceptionExt.Combine(this.ObjectTemplates?.Specific, rhs.ObjectTemplates?.Specific));
@@ -4842,8 +4842,8 @@ namespace Mutagen.Bethesda.Starfield
             public bool Assistance;
             public bool UnknownAIDT;
             public bool Packages;
-            public NpcFLEE.TranslationMask? FLEE;
             public NpcRDSA.TranslationMask? RDSAs;
+            public NpcFLEE.TranslationMask? FLEE;
             public bool Keywords;
             public bool AttachParentSlots;
             public ObjectTemplate.TranslationMask? ObjectTemplates;
@@ -5013,8 +5013,8 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((Assistance, null));
                 ret.Add((UnknownAIDT, null));
                 ret.Add((Packages, null));
-                ret.Add((FLEE != null ? FLEE.OnOverall : DefaultOn, FLEE?.GetCrystal()));
                 ret.Add((RDSAs == null ? DefaultOn : !RDSAs.GetCrystal().CopyNothing, RDSAs?.GetCrystal()));
+                ret.Add((FLEE != null ? FLEE.OnOverall : DefaultOn, FLEE?.GetCrystal()));
                 ret.Add((Keywords, null));
                 ret.Add((AttachParentSlots, null));
                 ret.Add((ObjectTemplates == null ? DefaultOn : !ObjectTemplates.GetCrystal().CopyNothing, ObjectTemplates?.GetCrystal()));
@@ -5280,8 +5280,8 @@ namespace Mutagen.Bethesda.Starfield
         new Npc.AssistanceType Assistance { get; set; }
         new Byte UnknownAIDT { get; set; }
         new ExtendedList<IFormLinkGetter<IPackageGetter>> Packages { get; }
-        new NpcFLEE? FLEE { get; set; }
         new ExtendedList<NpcRDSA>? RDSAs { get; set; }
+        new NpcFLEE? FLEE { get; set; }
         /// <summary>
         /// Aspects: IKeyworded&lt;IKeywordGetter&gt;
         /// </summary>
@@ -5423,8 +5423,8 @@ namespace Mutagen.Bethesda.Starfield
         Npc.AssistanceType Assistance { get; }
         Byte UnknownAIDT { get; }
         IReadOnlyList<IFormLinkGetter<IPackageGetter>> Packages { get; }
-        INpcFLEEGetter? FLEE { get; }
         IReadOnlyList<INpcRDSAGetter>? RDSAs { get; }
+        INpcFLEEGetter? FLEE { get; }
         #region Keywords
         /// <summary>
         /// Aspects: IKeywordedGetter&lt;IKeywordGetter&gt;
@@ -5702,8 +5702,8 @@ namespace Mutagen.Bethesda.Starfield
         Assistance = 46,
         UnknownAIDT = 47,
         Packages = 48,
-        FLEE = 49,
-        RDSAs = 50,
+        RDSAs = 49,
+        FLEE = 50,
         Keywords = 51,
         AttachParentSlots = 52,
         ObjectTemplates = 53,
@@ -5833,8 +5833,8 @@ namespace Mutagen.Bethesda.Starfield
                 RecordTypes.COED,
                 RecordTypes.AIDT,
                 RecordTypes.PKID,
-                RecordTypes.FLEE,
                 RecordTypes.RDSA,
+                RecordTypes.FLEE,
                 RecordTypes.KWDA,
                 RecordTypes.KSIZ,
                 RecordTypes.APPR,
@@ -5979,8 +5979,8 @@ namespace Mutagen.Bethesda.Starfield
             item.Assistance = default(Npc.AssistanceType);
             item.UnknownAIDT = default(Byte);
             item.Packages.Clear();
-            item.FLEE = null;
             item.RDSAs = null;
+            item.FLEE = null;
             item.Keywords = null;
             item.AttachParentSlots = null;
             item.ObjectTemplates = null;
@@ -6067,8 +6067,8 @@ namespace Mutagen.Bethesda.Starfield
             obj.NativeTerminal.Relink(mapping);
             obj.Items?.RemapLinks(mapping);
             obj.Packages.RemapLinks(mapping);
-            obj.FLEE?.RemapLinks(mapping);
             obj.RDSAs?.RemapLinks(mapping);
+            obj.FLEE?.RemapLinks(mapping);
             obj.Keywords?.RemapLinks(mapping);
             obj.AttachParentSlots?.RemapLinks(mapping);
             obj.ObjectTemplates?.RemapLinks(mapping);
@@ -6260,14 +6260,14 @@ namespace Mutagen.Bethesda.Starfield
                 rhs.Packages,
                 (l, r) => object.Equals(l, r),
                 include);
+            ret.RDSAs = item.RDSAs.CollectionEqualsHelper(
+                rhs.RDSAs,
+                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
+                include);
             ret.FLEE = EqualsMaskHelper.EqualsHelper(
                 item.FLEE,
                 rhs.FLEE,
                 (loqLhs, loqRhs, incl) => loqLhs.GetEqualsMask(loqRhs, incl),
-                include);
-            ret.RDSAs = item.RDSAs.CollectionEqualsHelper(
-                rhs.RDSAs,
-                (loqLhs, loqRhs) => loqLhs.GetEqualsMask(loqRhs, include),
                 include);
             ret.Keywords = item.Keywords.CollectionEqualsHelper(
                 rhs.Keywords,
@@ -6665,11 +6665,6 @@ namespace Mutagen.Bethesda.Starfield
                     }
                 }
             }
-            if ((printMask?.FLEE?.Overall ?? true)
-                && item.FLEE is {} FLEEItem)
-            {
-                FLEEItem?.Print(sb, "FLEE");
-            }
             if ((printMask?.RDSAs?.Overall ?? true)
                 && item.RDSAs is {} RDSAsItem)
             {
@@ -6684,6 +6679,11 @@ namespace Mutagen.Bethesda.Starfield
                         }
                     }
                 }
+            }
+            if ((printMask?.FLEE?.Overall ?? true)
+                && item.FLEE is {} FLEEItem)
+            {
+                FLEEItem?.Print(sb, "FLEE");
             }
             if ((printMask?.Keywords?.Overall ?? true)
                 && item.Keywords is {} KeywordsItem)
@@ -7221,6 +7221,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (!lhs.Packages.SequenceEqual(rhs.Packages, (l, r) => object.Equals(l, r))) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.RDSAs) ?? true))
+            {
+                if (!lhs.RDSAs.SequenceEqualNullable(rhs.RDSAs, (l, r) => ((NpcRDSACommon)((INpcRDSAGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Npc_FieldIndex.RDSAs)))) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.FLEE) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.FLEE, rhs.FLEE, out var lhsFLEE, out var rhsFLEE, out var isFLEEEqual))
@@ -7228,10 +7232,6 @@ namespace Mutagen.Bethesda.Starfield
                     if (!((NpcFLEECommon)((INpcFLEEGetter)lhsFLEE).CommonInstance()!).Equals(lhsFLEE, rhsFLEE, equalsMask?.GetSubCrystal((int)Npc_FieldIndex.FLEE))) return false;
                 }
                 else if (!isFLEEEqual) return false;
-            }
-            if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.RDSAs) ?? true))
-            {
-                if (!lhs.RDSAs.SequenceEqualNullable(rhs.RDSAs, (l, r) => ((NpcRDSACommon)((INpcRDSAGetter)l).CommonInstance()!).Equals(l, r, equalsMask?.GetSubCrystal((int)Npc_FieldIndex.RDSAs)))) return false;
             }
             if ((equalsMask?.GetShouldTranslate((int)Npc_FieldIndex.Keywords) ?? true))
             {
@@ -7506,11 +7506,11 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.Assistance);
             hash.Add(item.UnknownAIDT);
             hash.Add(item.Packages);
+            hash.Add(item.RDSAs);
             if (item.FLEE is {} FLEEitem)
             {
                 hash.Add(FLEEitem);
             }
-            hash.Add(item.RDSAs);
             hash.Add(item.Keywords);
             hash.Add(item.AttachParentSlots);
             hash.Add(item.ObjectTemplates);
@@ -7758,18 +7758,18 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return FormLinkInformation.Factory(item);
             }
-            if (obj.FLEE is {} FLEEItems)
-            {
-                foreach (var item in FLEEItems.EnumerateFormLinks(iterateNestedRecords))
-                {
-                    yield return item;
-                }
-            }
             if (obj.RDSAs is {} RDSAsItem)
             {
                 foreach (var item in RDSAsItem.SelectMany(f => f.EnumerateFormLinks(iterateNestedRecords)))
                 {
                     yield return FormLinkInformation.Factory(item);
+                }
+            }
+            if (obj.FLEE is {} FLEEItems)
+            {
+                foreach (var item in FLEEItems.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
                 }
             }
             if (obj.Keywords is {} KeywordsItem)
@@ -8443,32 +8443,6 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
-            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.FLEE) ?? true))
-            {
-                errorMask?.PushIndex((int)Npc_FieldIndex.FLEE);
-                try
-                {
-                    if(rhs.FLEE is {} rhsFLEE)
-                    {
-                        item.FLEE = rhsFLEE.DeepCopy(
-                            errorMask: errorMask,
-                            copyMask?.GetSubCrystal((int)Npc_FieldIndex.FLEE));
-                    }
-                    else
-                    {
-                        item.FLEE = default;
-                    }
-                }
-                catch (Exception ex)
-                when (errorMask != null)
-                {
-                    errorMask.ReportException(ex);
-                }
-                finally
-                {
-                    errorMask?.PopIndex();
-                }
-            }
             if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.RDSAs) ?? true))
             {
                 errorMask?.PushIndex((int)Npc_FieldIndex.RDSAs);
@@ -8489,6 +8463,32 @@ namespace Mutagen.Bethesda.Starfield
                     else
                     {
                         item.RDSAs = null;
+                    }
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
+            if ((copyMask?.GetShouldTranslate((int)Npc_FieldIndex.FLEE) ?? true))
+            {
+                errorMask?.PushIndex((int)Npc_FieldIndex.FLEE);
+                try
+                {
+                    if(rhs.FLEE is {} rhsFLEE)
+                    {
+                        item.FLEE = rhsFLEE.DeepCopy(
+                            errorMask: errorMask,
+                            copyMask?.GetSubCrystal((int)Npc_FieldIndex.FLEE));
+                    }
+                    else
+                    {
+                        item.FLEE = default;
                     }
                 }
                 catch (Exception ex)
@@ -9366,13 +9366,6 @@ namespace Mutagen.Bethesda.Starfield
                         item: subItem,
                         header: translationParams.ConvertToCustom(RecordTypes.PKID));
                 });
-            if (item.FLEE is {} FLEEItem)
-            {
-                ((NpcFLEEBinaryWriteTranslation)((IBinaryItem)FLEEItem).BinaryWriteTranslator).Write(
-                    item: FLEEItem,
-                    writer: writer,
-                    translationParams: translationParams);
-            }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<INpcRDSAGetter>.Instance.Write(
                 writer: writer,
                 items: item.RDSAs,
@@ -9385,6 +9378,13 @@ namespace Mutagen.Bethesda.Starfield
                         writer: subWriter,
                         translationParams: conv);
                 });
+            if (item.FLEE is {} FLEEItem)
+            {
+                ((NpcFLEEBinaryWriteTranslation)((IBinaryItem)FLEEItem).BinaryWriteTranslator).Write(
+                    item: FLEEItem,
+                    writer: writer,
+                    translationParams: translationParams);
+            }
             Mutagen.Bethesda.Plugins.Binary.Translations.ListBinaryTranslation<IFormLinkGetter<IKeywordGetter>>.Instance.WriteWithCounter(
                 writer: writer,
                 items: item.Keywords,
@@ -10009,11 +10009,6 @@ namespace Mutagen.Bethesda.Starfield
                             transl: FormLinkBinaryTranslation.Instance.Parse));
                     return (int)Npc_FieldIndex.Packages;
                 }
-                case RecordTypeInts.FLEE:
-                {
-                    item.FLEE = Mutagen.Bethesda.Starfield.NpcFLEE.CreateFromBinary(frame: frame);
-                    return (int)Npc_FieldIndex.FLEE;
-                }
                 case RecordTypeInts.RDSA:
                 {
                     frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
@@ -10023,6 +10018,11 @@ namespace Mutagen.Bethesda.Starfield
                             transl: NpcRDSA.TryCreateFromBinary)
                         .CastExtendedList<NpcRDSA>();
                     return (int)Npc_FieldIndex.RDSAs;
+                }
+                case RecordTypeInts.FLEE:
+                {
+                    item.FLEE = Mutagen.Bethesda.Starfield.NpcFLEE.CreateFromBinary(frame: frame);
+                    return (int)Npc_FieldIndex.FLEE;
                 }
                 case RecordTypeInts.KSIZ:
                 case RecordTypeInts.KWDA:
@@ -10610,11 +10610,11 @@ namespace Mutagen.Bethesda.Starfield
         public Byte UnknownAIDT => _UnknownAIDT_IsSet ? _recordData.Span[_UnknownAIDTLocation] : default(Byte);
         #endregion
         public IReadOnlyList<IFormLinkGetter<IPackageGetter>> Packages { get; private set; } = [];
+        public IReadOnlyList<INpcRDSAGetter>? RDSAs { get; private set; }
         #region FLEE
         private RangeInt32? _FLEELocation;
         public INpcFLEEGetter? FLEE => _FLEELocation.HasValue ? NpcFLEEBinaryOverlay.NpcFLEEFactory(_recordData.Slice(_FLEELocation!.Value.Min), _package) : default;
         #endregion
-        public IReadOnlyList<INpcRDSAGetter>? RDSAs { get; private set; }
         #region Keywords
         public IReadOnlyList<IFormLinkGetter<IKeywordGetter>>? Keywords { get; private set; }
         IReadOnlyList<IFormLinkGetter<IKeywordCommonGetter>>? IKeywordedGetter.Keywords => this.Keywords;
@@ -11074,11 +11074,6 @@ namespace Mutagen.Bethesda.Starfield
                             translationParams: translationParams));
                     return (int)Npc_FieldIndex.Packages;
                 }
-                case RecordTypeInts.FLEE:
-                {
-                    _FLEELocation = new RangeInt32((stream.Position - offset), finalPos - offset);
-                    return (int)Npc_FieldIndex.FLEE;
-                }
                 case RecordTypeInts.RDSA:
                 {
                     this.RDSAs = BinaryOverlayList.FactoryByStartIndexWithTrigger<INpcRDSAGetter>(
@@ -11088,6 +11083,11 @@ namespace Mutagen.Bethesda.Starfield
                         itemLength: 80,
                         getter: (s, p) => NpcRDSABinaryOverlay.NpcRDSAFactory(s, p));
                     return (int)Npc_FieldIndex.RDSAs;
+                }
+                case RecordTypeInts.FLEE:
+                {
+                    _FLEELocation = new RangeInt32((stream.Position - offset), finalPos - offset);
+                    return (int)Npc_FieldIndex.FLEE;
                 }
                 case RecordTypeInts.KSIZ:
                 case RecordTypeInts.KWDA:

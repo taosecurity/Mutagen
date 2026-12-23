@@ -64,10 +64,10 @@
       <List name="Packages">
         <FormLink refName="Package" recordType="PKID" />
       </List>
-      <RefDirect name="FLEE" refName="NpcFLEE" />
       <List name="RDSAs" recordType="RDSA" >
         <RefDirect refName="NpcRDSA" />
       </List>
+      <RefDirect name="FLEE" refName="NpcFLEE" />
       <List name="Keywords" counterRecType="KSIZ" recordType="KWDA">
         <FormLink refName="Keyword" />
       </List>
