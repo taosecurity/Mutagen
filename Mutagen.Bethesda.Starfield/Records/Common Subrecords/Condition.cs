@@ -1120,11 +1120,14 @@ partial class ConditionBinaryCreateTranslation
         item.CompareOperator = GetCompareOperator(b);
     }
 
+    private static readonly RecordType[] StringParameterTypes = { RecordTypes.CIS1, RecordTypes.CIS2 };
+
     private static void ParseString<TStream>(TStream frame, IConditionData funcData)
         where TStream : IMutagenReadStream
     {
         if (funcData is not IConditionParameters parameters) return;
-        if (!frame.TryGetSubrecord(out var subMeta)) return;
+        // What follows can be a group header, whose size must not be read as a subrecord length.
+        if (!frame.TryGetSubrecord(StringParameterTypes, out var subMeta)) return;
         switch (subMeta.RecordType.TypeInt)
         {
             case RecordTypeInts.CIS1:
@@ -1135,8 +1138,6 @@ partial class ConditionBinaryCreateTranslation
                 parameters.StringParameter2 =
                     BinaryStringUtility.ProcessWholeToZString(subMeta.Content, frame.MetaData.Encodings.NonTranslated);
                 break;
-            default:
-                return;
         }
 
         frame.Position += subMeta.TotalLength;
