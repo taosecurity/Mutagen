@@ -264,6 +264,7 @@ public partial class RecordTypeInts
     public const int CS3E = 0x45335343;
     public const int CS3F = 0x46335343;
     public const int CS3H = 0x48335343;
+    public const int CS3K = 0x4B335343;
     public const int CS3S = 0x53335343;
     public const int CSCR = 0x52435343;
     public const int CSCV = 0x56435343;

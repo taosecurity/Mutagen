@@ -9,6 +9,8 @@
       <UInt64 name="XALG" recordType="XALG" unknown="true" />
       <RefDirect name="Transforms" refName="Transforms" />
       <FormLink name="SnapTemplate" refName="SnapTemplate" recordType="SNTP" />
+      <FormLink name="SnapBehavior" refName="SnapTemplateBehavior" recordType="SNBH" />
+      <FormLink name="DefaultLayer" refName="Layer" recordType="DEFL" />
       <RefList name="Components" refName="AComponent" />
       <Data recordType="ACBS">
         <Fields>
@@ -38,6 +40,7 @@
           <Interface>ISpellRecord</Interface>
         </FormLink>
       </List>
+      <RefDirect name="Destructible" refName="Destructible" />
       <FormLink name="Skin" refName="Armor" recordType="WNAM" />
       <FormLink name="AttackRace" refName="Race" recordType="ATKR" />
       <RefList name="Attacks" refName="Attack" />
@@ -256,6 +259,7 @@
   </Object>
   <Object name="NpcSound" objType="Subrecord">
     <Fields>
+      <FormLink name="Keyword" refName="Keyword" recordType="CS3K" />
       <RefDirect name="Sound" recordType="CS3S" refName="SoundReference" />
       <ByteArray name="CS3F" recordType="CS3F" />
     </Fields>

@@ -53,6 +53,16 @@ namespace Mutagen.Bethesda.Starfield
         partial void CustomCtor();
         #endregion
 
+        #region Keyword
+        private readonly IFormLinkNullable<IKeywordGetter> _Keyword = new FormLinkNullable<IKeywordGetter>();
+        public IFormLinkNullable<IKeywordGetter> Keyword
+        {
+            get => _Keyword;
+            set => _Keyword.SetTo(value);
+        }
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IFormLinkNullableGetter<IKeywordGetter> INpcSoundGetter.Keyword => this.Keyword;
+        #endregion
         #region Sound
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private SoundReference? _Sound;
@@ -114,14 +124,17 @@ namespace Mutagen.Bethesda.Starfield
             #region Ctors
             public Mask(TItem initialValue)
             {
+                this.Keyword = initialValue;
                 this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(initialValue, new SoundReference.Mask<TItem>(initialValue));
                 this.CS3F = initialValue;
             }
 
             public Mask(
+                TItem Keyword,
                 TItem Sound,
                 TItem CS3F)
             {
+                this.Keyword = Keyword;
                 this.Sound = new MaskItem<TItem, SoundReference.Mask<TItem>?>(Sound, new SoundReference.Mask<TItem>(Sound));
                 this.CS3F = CS3F;
             }
@@ -135,6 +148,7 @@ namespace Mutagen.Bethesda.Starfield
             #endregion
 
             #region Members
+            public TItem Keyword;
             public MaskItem<TItem, SoundReference.Mask<TItem>?>? Sound { get; set; }
             public TItem CS3F;
             #endregion
@@ -149,6 +163,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool Equals(Mask<TItem>? rhs)
             {
                 if (rhs == null) return false;
+                if (!object.Equals(this.Keyword, rhs.Keyword)) return false;
                 if (!object.Equals(this.Sound, rhs.Sound)) return false;
                 if (!object.Equals(this.CS3F, rhs.CS3F)) return false;
                 return true;
@@ -156,6 +171,7 @@ namespace Mutagen.Bethesda.Starfield
             public override int GetHashCode()
             {
                 var hash = new HashCode();
+                hash.Add(this.Keyword);
                 hash.Add(this.Sound);
                 hash.Add(this.CS3F);
                 return hash.ToHashCode();
@@ -166,6 +182,7 @@ namespace Mutagen.Bethesda.Starfield
             #region All
             public bool All(Func<TItem, bool> eval)
             {
+                if (!eval(this.Keyword)) return false;
                 if (Sound != null)
                 {
                     if (!eval(this.Sound.Overall)) return false;
@@ -179,6 +196,7 @@ namespace Mutagen.Bethesda.Starfield
             #region Any
             public bool Any(Func<TItem, bool> eval)
             {
+                if (eval(this.Keyword)) return true;
                 if (Sound != null)
                 {
                     if (eval(this.Sound.Overall)) return true;
@@ -199,6 +217,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void Translate_InternalFill<R>(Mask<R> obj, Func<TItem, R> eval)
             {
+                obj.Keyword = eval(this.Keyword);
                 obj.Sound = this.Sound == null ? null : new MaskItem<R, SoundReference.Mask<R>?>(eval(this.Sound.Overall), this.Sound.Specific?.Translate(eval));
                 obj.CS3F = eval(this.CS3F);
             }
@@ -219,6 +238,10 @@ namespace Mutagen.Bethesda.Starfield
                 sb.AppendLine($"{nameof(NpcSound.Mask<TItem>)} =>");
                 using (sb.Brace())
                 {
+                    if (printMask?.Keyword ?? true)
+                    {
+                        sb.AppendItem(Keyword, "Keyword");
+                    }
                     if (printMask?.Sound?.Overall ?? true)
                     {
                         Sound?.Print(sb);
@@ -251,6 +274,7 @@ namespace Mutagen.Bethesda.Starfield
                     return _warnings;
                 }
             }
+            public Exception? Keyword;
             public MaskItem<Exception?, SoundReference.ErrorMask?>? Sound;
             public Exception? CS3F;
             #endregion
@@ -261,6 +285,8 @@ namespace Mutagen.Bethesda.Starfield
                 NpcSound_FieldIndex enu = (NpcSound_FieldIndex)index;
                 switch (enu)
                 {
+                    case NpcSound_FieldIndex.Keyword:
+                        return Keyword;
                     case NpcSound_FieldIndex.Sound:
                         return Sound;
                     case NpcSound_FieldIndex.CS3F:
@@ -275,6 +301,9 @@ namespace Mutagen.Bethesda.Starfield
                 NpcSound_FieldIndex enu = (NpcSound_FieldIndex)index;
                 switch (enu)
                 {
+                    case NpcSound_FieldIndex.Keyword:
+                        this.Keyword = ex;
+                        break;
                     case NpcSound_FieldIndex.Sound:
                         this.Sound = new MaskItem<Exception?, SoundReference.ErrorMask?>(ex, null);
                         break;
@@ -291,6 +320,9 @@ namespace Mutagen.Bethesda.Starfield
                 NpcSound_FieldIndex enu = (NpcSound_FieldIndex)index;
                 switch (enu)
                 {
+                    case NpcSound_FieldIndex.Keyword:
+                        this.Keyword = (Exception?)obj;
+                        break;
                     case NpcSound_FieldIndex.Sound:
                         this.Sound = (MaskItem<Exception?, SoundReference.ErrorMask?>?)obj;
                         break;
@@ -305,6 +337,7 @@ namespace Mutagen.Bethesda.Starfield
             public bool IsInError()
             {
                 if (Overall != null) return true;
+                if (Keyword != null) return true;
                 if (Sound != null) return true;
                 if (CS3F != null) return true;
                 return false;
@@ -332,6 +365,9 @@ namespace Mutagen.Bethesda.Starfield
             }
             protected void PrintFillInternal(StructuredStringBuilder sb)
             {
+                {
+                    sb.AppendItem(Keyword, "Keyword");
+                }
                 Sound?.Print(sb);
                 {
                     sb.AppendItem(CS3F, "CS3F");
@@ -344,6 +380,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 if (rhs == null) return this;
                 var ret = new ErrorMask();
+                ret.Keyword = this.Keyword.Combine(rhs.Keyword);
                 ret.Sound = this.Sound.Combine(rhs.Sound, (l, r) => l.Combine(r));
                 ret.CS3F = this.CS3F.Combine(rhs.CS3F);
                 return ret;
@@ -369,6 +406,7 @@ namespace Mutagen.Bethesda.Starfield
             private TranslationCrystal? _crystal;
             public readonly bool DefaultOn;
             public bool OnOverall;
+            public bool Keyword;
             public SoundReference.TranslationMask? Sound;
             public bool CS3F;
             #endregion
@@ -380,6 +418,7 @@ namespace Mutagen.Bethesda.Starfield
             {
                 this.DefaultOn = defaultOn;
                 this.OnOverall = onOverall;
+                this.Keyword = defaultOn;
                 this.CS3F = defaultOn;
             }
 
@@ -396,6 +435,7 @@ namespace Mutagen.Bethesda.Starfield
 
             protected void GetCrystal(List<(bool On, TranslationCrystal? SubCrystal)> ret)
             {
+                ret.Add((Keyword, null));
                 ret.Add((Sound != null ? Sound.OnOverall : DefaultOn, Sound?.GetCrystal()));
                 ret.Add((CS3F, null));
             }
@@ -476,6 +516,7 @@ namespace Mutagen.Bethesda.Starfield
         ILoquiObjectSetter<INpcSound>,
         INpcSoundGetter
     {
+        new IFormLinkNullable<IKeywordGetter> Keyword { get; set; }
         new SoundReference? Sound { get; set; }
         new MemorySlice<Byte>? CS3F { get; set; }
     }
@@ -493,6 +534,7 @@ namespace Mutagen.Bethesda.Starfield
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         object CommonSetterTranslationInstance();
         static ILoquiRegistration StaticRegistration => NpcSound_Registration.Instance;
+        IFormLinkNullableGetter<IKeywordGetter> Keyword { get; }
         ISoundReferenceGetter? Sound { get; }
         ReadOnlyMemorySlice<Byte>? CS3F { get; }
 
@@ -664,8 +706,9 @@ namespace Mutagen.Bethesda.Starfield
     #region Field Index
     internal enum NpcSound_FieldIndex
     {
-        Sound = 0,
-        CS3F = 1,
+        Keyword = 0,
+        Sound = 1,
+        CS3F = 2,
     }
     #endregion
 
@@ -676,9 +719,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 2;
+        public const ushort AdditionalFieldCount = 3;
 
-        public const ushort FieldCount = 2;
+        public const ushort FieldCount = 3;
 
         public static readonly Type MaskType = typeof(NpcSound.Mask<>);
 
@@ -708,6 +751,7 @@ namespace Mutagen.Bethesda.Starfield
         private static readonly Lazy<RecordTriggerSpecs> _recordSpecs = new Lazy<RecordTriggerSpecs>(() =>
         {
             var all = RecordCollection.Factory(
+                RecordTypes.CS3K,
                 RecordTypes.CS3S,
                 RecordTypes.CS3F);
             return new RecordTriggerSpecs(allRecordTypes: all);
@@ -752,6 +796,7 @@ namespace Mutagen.Bethesda.Starfield
         public void Clear(INpcSound item)
         {
             ClearPartial();
+            item.Keyword.Clear();
             item.Sound = null;
             item.CS3F = default;
         }
@@ -759,6 +804,7 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public void RemapLinks(INpcSound obj, IReadOnlyDictionary<FormKey, FormKey> mapping)
         {
+            obj.Keyword.Relink(mapping);
             obj.Sound?.RemapLinks(mapping);
         }
         
@@ -804,6 +850,7 @@ namespace Mutagen.Bethesda.Starfield
             NpcSound.Mask<bool> ret,
             EqualsMaskHelper.Include include = EqualsMaskHelper.Include.All)
         {
+            ret.Keyword = item.Keyword.Equals(rhs.Keyword);
             ret.Sound = EqualsMaskHelper.EqualsHelper(
                 item.Sound,
                 rhs.Sound,
@@ -854,6 +901,10 @@ namespace Mutagen.Bethesda.Starfield
             StructuredStringBuilder sb,
             NpcSound.Mask<bool>? printMask = null)
         {
+            if (printMask?.Keyword ?? true)
+            {
+                sb.AppendItem(item.Keyword.FormKeyNullable, "Keyword");
+            }
             if ((printMask?.Sound?.Overall ?? true)
                 && item.Sound is {} SoundItem)
             {
@@ -873,6 +924,10 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? equalsMask)
         {
             if (!EqualsMaskHelper.RefEquality(lhs, rhs, out var isEqual)) return isEqual;
+            if ((equalsMask?.GetShouldTranslate((int)NpcSound_FieldIndex.Keyword) ?? true))
+            {
+                if (!lhs.Keyword.Equals(rhs.Keyword)) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)NpcSound_FieldIndex.Sound) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.Sound, rhs.Sound, out var lhsSound, out var rhsSound, out var isSoundEqual))
@@ -891,6 +946,7 @@ namespace Mutagen.Bethesda.Starfield
         public virtual int GetHashCode(INpcSoundGetter item)
         {
             var hash = new HashCode();
+            hash.Add(item.Keyword);
             if (item.Sound is {} Sounditem)
             {
                 hash.Add(Sounditem);
@@ -913,6 +969,10 @@ namespace Mutagen.Bethesda.Starfield
         #region Mutagen
         public IEnumerable<IFormLinkGetter> EnumerateFormLinks(INpcSoundGetter obj, bool iterateNestedRecords = true)
         {
+            if (FormLinkInformation.TryFactory(obj.Keyword, out var KeywordInfo))
+            {
+                yield return KeywordInfo;
+            }
             if (obj.Sound is {} SoundItems)
             {
                 foreach (var item in SoundItems.EnumerateFormLinks(iterateNestedRecords))
@@ -938,6 +998,10 @@ namespace Mutagen.Bethesda.Starfield
             TranslationCrystal? copyMask,
             bool deepCopy)
         {
+            if ((copyMask?.GetShouldTranslate((int)NpcSound_FieldIndex.Keyword) ?? true))
+            {
+                item.Keyword.SetTo(rhs.Keyword.FormKeyNullable);
+            }
             if ((copyMask?.GetShouldTranslate((int)NpcSound_FieldIndex.Sound) ?? true))
             {
                 errorMask?.PushIndex((int)NpcSound_FieldIndex.Sound);
@@ -1098,6 +1162,10 @@ namespace Mutagen.Bethesda.Starfield
             MutagenWriter writer,
             TypedWriteParams translationParams)
         {
+            FormLinkBinaryTranslation.Instance.WriteNullable(
+                writer: writer,
+                item: item.Keyword,
+                header: translationParams.ConvertToCustom(RecordTypes.CS3K));
             if (item.Sound is {} SoundItem)
             {
                 using (HeaderExport.Subrecord(writer, RecordTypes.CS3S))
@@ -1154,6 +1222,13 @@ namespace Mutagen.Bethesda.Starfield
             nextRecordType = translationParams.ConvertToStandard(nextRecordType);
             switch (nextRecordType.TypeInt)
             {
+                case RecordTypeInts.CS3K:
+                {
+                    if (lastParsed.ShortCircuit((int)NpcSound_FieldIndex.Keyword, translationParams)) return ParseResult.Stop;
+                    frame.Position += frame.MetaData.Constants.SubConstants.HeaderLength;
+                    item.Keyword.SetTo(FormLinkBinaryTranslation.Instance.Parse(reader: frame));
+                    return (int)NpcSound_FieldIndex.Keyword;
+                }
                 case RecordTypeInts.CS3S:
                 {
                     if (lastParsed.ShortCircuit((int)NpcSound_FieldIndex.Sound, translationParams)) return ParseResult.Stop;
@@ -1237,6 +1312,10 @@ namespace Mutagen.Bethesda.Starfield
                 translationParams: translationParams);
         }
 
+        #region Keyword
+        private int? _KeywordLocation;
+        public IFormLinkNullableGetter<IKeywordGetter> Keyword => FormLinkBinaryTranslation.Instance.NullableRecordOverlayFactory<IKeywordGetter>(_package, _recordData, _KeywordLocation);
+        #endregion
         public ISoundReferenceGetter? Sound { get; private set; }
         #region CS3F
         private int? _CS3FLocation;
@@ -1305,6 +1384,12 @@ namespace Mutagen.Bethesda.Starfield
             type = translationParams.ConvertToStandard(type);
             switch (type.TypeInt)
             {
+                case RecordTypeInts.CS3K:
+                {
+                    if (lastParsed.ShortCircuit((int)NpcSound_FieldIndex.Keyword, translationParams)) return ParseResult.Stop;
+                    _KeywordLocation = (stream.Position - offset);
+                    return (int)NpcSound_FieldIndex.Keyword;
+                }
                 case RecordTypeInts.CS3S:
                 {
                     if (lastParsed.ShortCircuit((int)NpcSound_FieldIndex.Sound, translationParams)) return ParseResult.Stop;

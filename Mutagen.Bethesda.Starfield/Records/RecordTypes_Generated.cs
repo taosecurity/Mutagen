@@ -266,6 +266,7 @@ public partial class RecordTypes
     public static readonly RecordType CS3E = new(0x45335343);
     public static readonly RecordType CS3F = new(0x46335343);
     public static readonly RecordType CS3H = new(0x48335343);
+    public static readonly RecordType CS3K = new(0x4B335343);
     public static readonly RecordType CS3S = new(0x53335343);
     public static readonly RecordType CSCR = new(0x52435343);
     public static readonly RecordType CSCV = new(0x56435343);
