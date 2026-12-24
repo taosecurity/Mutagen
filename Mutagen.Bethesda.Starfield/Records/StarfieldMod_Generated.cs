@@ -12983,6 +12983,13 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
+            if (obj.Spells is IAssetLinkContainer SpellslinkCont)
+            {
+                foreach (var item in SpellslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
             if (obj.Activators is IAssetLinkContainer ActivatorslinkCont)
             {
                 foreach (var item in ActivatorslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
@@ -13496,6 +13503,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.LandscapeTextures.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.ProjectedDecals.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.ObjectEffects.RemapAssetLinks(mapping, queryCategories, linkCache);
+            obj.Spells.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Activators.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Armors.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Books.RemapAssetLinks(mapping, queryCategories, linkCache);
@@ -25154,6 +25162,13 @@ namespace Mutagen.Bethesda.Starfield
             if (obj.ObjectEffects is IAssetLinkContainerGetter ObjectEffectslinkCont)
             {
                 foreach (var item in ObjectEffectslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
+            if (obj.Spells is IAssetLinkContainerGetter SpellslinkCont)
+            {
+                foreach (var item in SpellslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
                 {
                     yield return item;
                 }
