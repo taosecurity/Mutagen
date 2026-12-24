@@ -163,6 +163,7 @@ namespace Mutagen.Bethesda.Starfield
             _StoryManagerEventNodes_Object = new StarfieldGroup<StoryManagerEventNode>(this);
             _MusicTracks_Object = new StarfieldGroup<MusicTrack>(this);
             _EquipTypes_Object = new StarfieldGroup<EquipType>(this);
+            _AssociationTypes_Object = new StarfieldGroup<AssociationType>(this);
             _Outfits_Object = new StarfieldGroup<Outfit>(this);
             _ArtObjects_Object = new StarfieldGroup<ArtObject>(this);
             _MovementTypes_Object = new StarfieldGroup<MovementType>(this);
@@ -964,6 +965,13 @@ namespace Mutagen.Bethesda.Starfield
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         IStarfieldGroupGetter<IEquipTypeGetter> IStarfieldModGetter.EquipTypes => _EquipTypes_Object;
         #endregion
+        #region AssociationTypes
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        private StarfieldGroup<AssociationType> _AssociationTypes_Object;
+        public StarfieldGroup<AssociationType> AssociationTypes => _AssociationTypes_Object;
+        [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+        IStarfieldGroupGetter<IAssociationTypeGetter> IStarfieldModGetter.AssociationTypes => _AssociationTypes_Object;
+        #endregion
         #region Outfits
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private StarfieldGroup<Outfit> _Outfits_Object;
@@ -1631,6 +1639,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.StoryManagerEventNodes = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(initialValue, new StarfieldGroup.Mask<TItem>(initialValue));
                 this.MusicTracks = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(initialValue, new StarfieldGroup.Mask<TItem>(initialValue));
                 this.EquipTypes = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(initialValue, new StarfieldGroup.Mask<TItem>(initialValue));
+                this.AssociationTypes = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(initialValue, new StarfieldGroup.Mask<TItem>(initialValue));
                 this.Outfits = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(initialValue, new StarfieldGroup.Mask<TItem>(initialValue));
                 this.ArtObjects = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(initialValue, new StarfieldGroup.Mask<TItem>(initialValue));
                 this.MovementTypes = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(initialValue, new StarfieldGroup.Mask<TItem>(initialValue));
@@ -1812,6 +1821,7 @@ namespace Mutagen.Bethesda.Starfield
                 TItem StoryManagerEventNodes,
                 TItem MusicTracks,
                 TItem EquipTypes,
+                TItem AssociationTypes,
                 TItem Outfits,
                 TItem ArtObjects,
                 TItem MovementTypes,
@@ -1991,6 +2001,7 @@ namespace Mutagen.Bethesda.Starfield
                 this.StoryManagerEventNodes = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(StoryManagerEventNodes, new StarfieldGroup.Mask<TItem>(StoryManagerEventNodes));
                 this.MusicTracks = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(MusicTracks, new StarfieldGroup.Mask<TItem>(MusicTracks));
                 this.EquipTypes = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(EquipTypes, new StarfieldGroup.Mask<TItem>(EquipTypes));
+                this.AssociationTypes = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(AssociationTypes, new StarfieldGroup.Mask<TItem>(AssociationTypes));
                 this.Outfits = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(Outfits, new StarfieldGroup.Mask<TItem>(Outfits));
                 this.ArtObjects = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(ArtObjects, new StarfieldGroup.Mask<TItem>(ArtObjects));
                 this.MovementTypes = new MaskItem<TItem, StarfieldGroup.Mask<TItem>?>(MovementTypes, new StarfieldGroup.Mask<TItem>(MovementTypes));
@@ -2180,6 +2191,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<TItem, StarfieldGroup.Mask<TItem>?>? StoryManagerEventNodes { get; set; }
             public MaskItem<TItem, StarfieldGroup.Mask<TItem>?>? MusicTracks { get; set; }
             public MaskItem<TItem, StarfieldGroup.Mask<TItem>?>? EquipTypes { get; set; }
+            public MaskItem<TItem, StarfieldGroup.Mask<TItem>?>? AssociationTypes { get; set; }
             public MaskItem<TItem, StarfieldGroup.Mask<TItem>?>? Outfits { get; set; }
             public MaskItem<TItem, StarfieldGroup.Mask<TItem>?>? ArtObjects { get; set; }
             public MaskItem<TItem, StarfieldGroup.Mask<TItem>?>? MovementTypes { get; set; }
@@ -2370,6 +2382,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (!object.Equals(this.StoryManagerEventNodes, rhs.StoryManagerEventNodes)) return false;
                 if (!object.Equals(this.MusicTracks, rhs.MusicTracks)) return false;
                 if (!object.Equals(this.EquipTypes, rhs.EquipTypes)) return false;
+                if (!object.Equals(this.AssociationTypes, rhs.AssociationTypes)) return false;
                 if (!object.Equals(this.Outfits, rhs.Outfits)) return false;
                 if (!object.Equals(this.ArtObjects, rhs.ArtObjects)) return false;
                 if (!object.Equals(this.MovementTypes, rhs.MovementTypes)) return false;
@@ -2553,6 +2566,7 @@ namespace Mutagen.Bethesda.Starfield
                 hash.Add(this.StoryManagerEventNodes);
                 hash.Add(this.MusicTracks);
                 hash.Add(this.EquipTypes);
+                hash.Add(this.AssociationTypes);
                 hash.Add(this.Outfits);
                 hash.Add(this.ArtObjects);
                 hash.Add(this.MovementTypes);
@@ -3150,6 +3164,11 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     if (!eval(this.EquipTypes.Overall)) return false;
                     if (this.EquipTypes.Specific != null && !this.EquipTypes.Specific.All(eval)) return false;
+                }
+                if (AssociationTypes != null)
+                {
+                    if (!eval(this.AssociationTypes.Overall)) return false;
+                    if (this.AssociationTypes.Specific != null && !this.AssociationTypes.Specific.All(eval)) return false;
                 }
                 if (Outfits != null)
                 {
@@ -4048,6 +4067,11 @@ namespace Mutagen.Bethesda.Starfield
                     if (eval(this.EquipTypes.Overall)) return true;
                     if (this.EquipTypes.Specific != null && this.EquipTypes.Specific.Any(eval)) return true;
                 }
+                if (AssociationTypes != null)
+                {
+                    if (eval(this.AssociationTypes.Overall)) return true;
+                    if (this.AssociationTypes.Specific != null && this.AssociationTypes.Specific.Any(eval)) return true;
+                }
                 if (Outfits != null)
                 {
                     if (eval(this.Outfits.Overall)) return true;
@@ -4540,6 +4564,7 @@ namespace Mutagen.Bethesda.Starfield
                 obj.StoryManagerEventNodes = this.StoryManagerEventNodes == null ? null : new MaskItem<R, StarfieldGroup.Mask<R>?>(eval(this.StoryManagerEventNodes.Overall), this.StoryManagerEventNodes.Specific?.Translate(eval));
                 obj.MusicTracks = this.MusicTracks == null ? null : new MaskItem<R, StarfieldGroup.Mask<R>?>(eval(this.MusicTracks.Overall), this.MusicTracks.Specific?.Translate(eval));
                 obj.EquipTypes = this.EquipTypes == null ? null : new MaskItem<R, StarfieldGroup.Mask<R>?>(eval(this.EquipTypes.Overall), this.EquipTypes.Specific?.Translate(eval));
+                obj.AssociationTypes = this.AssociationTypes == null ? null : new MaskItem<R, StarfieldGroup.Mask<R>?>(eval(this.AssociationTypes.Overall), this.AssociationTypes.Specific?.Translate(eval));
                 obj.Outfits = this.Outfits == null ? null : new MaskItem<R, StarfieldGroup.Mask<R>?>(eval(this.Outfits.Overall), this.Outfits.Specific?.Translate(eval));
                 obj.ArtObjects = this.ArtObjects == null ? null : new MaskItem<R, StarfieldGroup.Mask<R>?>(eval(this.ArtObjects.Overall), this.ArtObjects.Specific?.Translate(eval));
                 obj.MovementTypes = this.MovementTypes == null ? null : new MaskItem<R, StarfieldGroup.Mask<R>?>(eval(this.MovementTypes.Overall), this.MovementTypes.Specific?.Translate(eval));
@@ -5045,6 +5070,10 @@ namespace Mutagen.Bethesda.Starfield
                     {
                         EquipTypes?.Print(sb);
                     }
+                    if (printMask?.AssociationTypes?.Overall ?? true)
+                    {
+                        AssociationTypes?.Print(sb);
+                    }
                     if (printMask?.Outfits?.Overall ?? true)
                     {
                         Outfits?.Print(sb);
@@ -5472,6 +5501,7 @@ namespace Mutagen.Bethesda.Starfield
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<StoryManagerEventNode.ErrorMask>?>? StoryManagerEventNodes;
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<MusicTrack.ErrorMask>?>? MusicTracks;
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<EquipType.ErrorMask>?>? EquipTypes;
+            public MaskItem<Exception?, StarfieldGroup.ErrorMask<AssociationType.ErrorMask>?>? AssociationTypes;
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<Outfit.ErrorMask>?>? Outfits;
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<ArtObject.ErrorMask>?>? ArtObjects;
             public MaskItem<Exception?, StarfieldGroup.ErrorMask<MovementType.ErrorMask>?>? MovementTypes;
@@ -5761,6 +5791,8 @@ namespace Mutagen.Bethesda.Starfield
                         return MusicTracks;
                     case StarfieldMod_FieldIndex.EquipTypes:
                         return EquipTypes;
+                    case StarfieldMod_FieldIndex.AssociationTypes:
+                        return AssociationTypes;
                     case StarfieldMod_FieldIndex.Outfits:
                         return Outfits;
                     case StarfieldMod_FieldIndex.ArtObjects:
@@ -6229,6 +6261,9 @@ namespace Mutagen.Bethesda.Starfield
                         break;
                     case StarfieldMod_FieldIndex.EquipTypes:
                         this.EquipTypes = new MaskItem<Exception?, StarfieldGroup.ErrorMask<EquipType.ErrorMask>?>(ex, null);
+                        break;
+                    case StarfieldMod_FieldIndex.AssociationTypes:
+                        this.AssociationTypes = new MaskItem<Exception?, StarfieldGroup.ErrorMask<AssociationType.ErrorMask>?>(ex, null);
                         break;
                     case StarfieldMod_FieldIndex.Outfits:
                         this.Outfits = new MaskItem<Exception?, StarfieldGroup.ErrorMask<Outfit.ErrorMask>?>(ex, null);
@@ -6774,6 +6809,9 @@ namespace Mutagen.Bethesda.Starfield
                     case StarfieldMod_FieldIndex.EquipTypes:
                         this.EquipTypes = (MaskItem<Exception?, StarfieldGroup.ErrorMask<EquipType.ErrorMask>?>?)obj;
                         break;
+                    case StarfieldMod_FieldIndex.AssociationTypes:
+                        this.AssociationTypes = (MaskItem<Exception?, StarfieldGroup.ErrorMask<AssociationType.ErrorMask>?>?)obj;
+                        break;
                     case StarfieldMod_FieldIndex.Outfits:
                         this.Outfits = (MaskItem<Exception?, StarfieldGroup.ErrorMask<Outfit.ErrorMask>?>?)obj;
                         break;
@@ -7110,6 +7148,7 @@ namespace Mutagen.Bethesda.Starfield
                 if (StoryManagerEventNodes != null) return true;
                 if (MusicTracks != null) return true;
                 if (EquipTypes != null) return true;
+                if (AssociationTypes != null) return true;
                 if (Outfits != null) return true;
                 if (ArtObjects != null) return true;
                 if (MovementTypes != null) return true;
@@ -7313,6 +7352,7 @@ namespace Mutagen.Bethesda.Starfield
                 StoryManagerEventNodes?.Print(sb);
                 MusicTracks?.Print(sb);
                 EquipTypes?.Print(sb);
+                AssociationTypes?.Print(sb);
                 Outfits?.Print(sb);
                 ArtObjects?.Print(sb);
                 MovementTypes?.Print(sb);
@@ -7499,6 +7539,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.StoryManagerEventNodes = this.StoryManagerEventNodes.Combine(rhs.StoryManagerEventNodes, (l, r) => l.Combine(r));
                 ret.MusicTracks = this.MusicTracks.Combine(rhs.MusicTracks, (l, r) => l.Combine(r));
                 ret.EquipTypes = this.EquipTypes.Combine(rhs.EquipTypes, (l, r) => l.Combine(r));
+                ret.AssociationTypes = this.AssociationTypes.Combine(rhs.AssociationTypes, (l, r) => l.Combine(r));
                 ret.Outfits = this.Outfits.Combine(rhs.Outfits, (l, r) => l.Combine(r));
                 ret.ArtObjects = this.ArtObjects.Combine(rhs.ArtObjects, (l, r) => l.Combine(r));
                 ret.MovementTypes = this.MovementTypes.Combine(rhs.MovementTypes, (l, r) => l.Combine(r));
@@ -7700,6 +7741,7 @@ namespace Mutagen.Bethesda.Starfield
             public StarfieldGroup.TranslationMask<StoryManagerEventNode.TranslationMask>? StoryManagerEventNodes;
             public StarfieldGroup.TranslationMask<MusicTrack.TranslationMask>? MusicTracks;
             public StarfieldGroup.TranslationMask<EquipType.TranslationMask>? EquipTypes;
+            public StarfieldGroup.TranslationMask<AssociationType.TranslationMask>? AssociationTypes;
             public StarfieldGroup.TranslationMask<Outfit.TranslationMask>? Outfits;
             public StarfieldGroup.TranslationMask<ArtObject.TranslationMask>? ArtObjects;
             public StarfieldGroup.TranslationMask<MovementType.TranslationMask>? MovementTypes;
@@ -7902,6 +7944,7 @@ namespace Mutagen.Bethesda.Starfield
                 ret.Add((StoryManagerEventNodes != null ? StoryManagerEventNodes.OnOverall : DefaultOn, StoryManagerEventNodes?.GetCrystal()));
                 ret.Add((MusicTracks != null ? MusicTracks.OnOverall : DefaultOn, MusicTracks?.GetCrystal()));
                 ret.Add((EquipTypes != null ? EquipTypes.OnOverall : DefaultOn, EquipTypes?.GetCrystal()));
+                ret.Add((AssociationTypes != null ? AssociationTypes.OnOverall : DefaultOn, AssociationTypes?.GetCrystal()));
                 ret.Add((Outfits != null ? Outfits.OnOverall : DefaultOn, Outfits?.GetCrystal()));
                 ret.Add((ArtObjects != null ? ArtObjects.OnOverall : DefaultOn, ArtObjects?.GetCrystal()));
                 ret.Add((MovementTypes != null ? MovementTypes.OnOverall : DefaultOn, MovementTypes?.GetCrystal()));
@@ -8138,6 +8181,7 @@ namespace Mutagen.Bethesda.Starfield
             _StoryManagerEventNodes_Object = new StarfieldGroup<StoryManagerEventNode>(this);
             _MusicTracks_Object = new StarfieldGroup<MusicTrack>(this);
             _EquipTypes_Object = new StarfieldGroup<EquipType>(this);
+            _AssociationTypes_Object = new StarfieldGroup<AssociationType>(this);
             _Outfits_Object = new StarfieldGroup<Outfit>(this);
             _ArtObjects_Object = new StarfieldGroup<ArtObject>(this);
             _MovementTypes_Object = new StarfieldGroup<MovementType>(this);
@@ -8629,6 +8673,10 @@ namespace Mutagen.Bethesda.Starfield
             if (mask?.EquipTypes ?? true)
             {
                 this.EquipTypes.RecordCache.Set(rhsMod.EquipTypes.RecordCache.Items);
+            }
+            if (mask?.AssociationTypes ?? true)
+            {
+                this.AssociationTypes.RecordCache.Set(rhsMod.AssociationTypes.RecordCache.Items);
             }
             if (mask?.Outfits ?? true)
             {
@@ -9313,6 +9361,7 @@ namespace Mutagen.Bethesda.Starfield
         new StarfieldGroup<StoryManagerEventNode> StoryManagerEventNodes { get; }
         new StarfieldGroup<MusicTrack> MusicTracks { get; }
         new StarfieldGroup<EquipType> EquipTypes { get; }
+        new StarfieldGroup<AssociationType> AssociationTypes { get; }
         new StarfieldGroup<Outfit> Outfits { get; }
         new StarfieldGroup<ArtObject> ArtObjects { get; }
         new StarfieldGroup<MovementType> MovementTypes { get; }
@@ -9510,6 +9559,7 @@ namespace Mutagen.Bethesda.Starfield
         IStarfieldGroupGetter<IStoryManagerEventNodeGetter> StoryManagerEventNodes { get; }
         IStarfieldGroupGetter<IMusicTrackGetter> MusicTracks { get; }
         IStarfieldGroupGetter<IEquipTypeGetter> EquipTypes { get; }
+        IStarfieldGroupGetter<IAssociationTypeGetter> AssociationTypes { get; }
         IStarfieldGroupGetter<IOutfitGetter> Outfits { get; }
         IStarfieldGroupGetter<IArtObjectGetter> ArtObjects { get; }
         IStarfieldGroupGetter<IMovementTypeGetter> MovementTypes { get; }
@@ -10247,81 +10297,82 @@ namespace Mutagen.Bethesda.Starfield
         StoryManagerEventNodes = 100,
         MusicTracks = 101,
         EquipTypes = 102,
-        Outfits = 103,
-        ArtObjects = 104,
-        MovementTypes = 105,
-        CollisionLayers = 106,
-        Colors = 107,
-        ReverbParameters = 108,
-        ReferenceGroups = 109,
-        AimModels = 110,
-        AimAssistModels = 111,
-        MeleeAimAssistModels = 112,
-        Layers = 113,
-        ConstructibleObjects = 114,
-        ObjectModifications = 115,
-        Zooms = 116,
-        InstanceNamingRules = 117,
-        SoundKeywordMappings = 118,
-        AttractionRules = 119,
-        SceneCollections = 120,
-        AnimationSoundTagSets = 121,
-        Resources = 122,
-        Biomes = 123,
-        NavigationMeshObstacleCoverManagers = 124,
-        LensFlares = 125,
-        ObjectVisibilityManagers = 126,
-        SnapTemplateNodes = 127,
-        SnapTemplates = 128,
-        GroundCovers = 129,
-        MorphableObjects = 130,
-        Traversals = 131,
-        ResourceGenerationData = 132,
-        ObjectSwaps = 133,
-        Atmospheres = 134,
-        LeveledSpaceCells = 135,
-        SpeechChallenges = 136,
-        AimAssistPoses = 137,
-        VolumetricLightings = 138,
-        SurfaceBlocks = 139,
-        SurfacePatternConfigs = 140,
-        SurfacePatterns = 141,
-        SurfaceTrees = 142,
-        PlanetContentManagerTrees = 143,
-        BoneModifiers = 144,
-        SnapTemplateBehaviors = 145,
-        Planets = 146,
-        ConditionRecords = 147,
-        PlanetContentManagerBranchNodes = 148,
-        PlanetContentManagerContentNodes = 149,
-        Stars = 150,
-        WWiseEventDatas = 151,
-        ResearchProjects = 152,
-        AimOpticalSightMarkers = 153,
-        AmbienceSets = 154,
-        WeaponBarrelModels = 155,
-        SurfacePatternStyles = 156,
-        LayeredMaterialSwaps = 157,
-        ForceDatas = 158,
-        TerminalMenus = 159,
-        EffectSequences = 160,
-        SecondaryDamageLists = 161,
-        MaterialPaths = 162,
-        Clouds = 163,
-        FogVolumes = 164,
-        WWiseKeywordMappings = 165,
-        LegendaryItems = 166,
-        ParticleSystemDefineCollisions = 167,
-        SunPresets = 168,
-        PhotoModeFeatures = 169,
-        GameplayOptions = 170,
-        GameplayOptionsGroups = 171,
-        TimeOfDays = 172,
-        ActorValueModulations = 173,
-        Challenges = 174,
-        FacialExpressions = 175,
-        PERS = 176,
-        GravityWielderEffectDatas = 177,
+        AssociationTypes = 103,
+        Outfits = 104,
+        ArtObjects = 105,
+        MovementTypes = 106,
+        CollisionLayers = 107,
+        Colors = 108,
+        ReverbParameters = 109,
+        ReferenceGroups = 110,
+        AimModels = 111,
+        AimAssistModels = 112,
+        MeleeAimAssistModels = 113,
+        Layers = 114,
+        ConstructibleObjects = 115,
+        ObjectModifications = 116,
+        Zooms = 117,
+        InstanceNamingRules = 118,
+        SoundKeywordMappings = 119,
+        AttractionRules = 120,
+        SceneCollections = 121,
+        AnimationSoundTagSets = 122,
+        Resources = 123,
+        Biomes = 124,
+        NavigationMeshObstacleCoverManagers = 125,
+        LensFlares = 126,
+        ObjectVisibilityManagers = 127,
+        SnapTemplateNodes = 128,
+        SnapTemplates = 129,
+        GroundCovers = 130,
+        MorphableObjects = 131,
+        Traversals = 132,
+        ResourceGenerationData = 133,
+        ObjectSwaps = 134,
+        Atmospheres = 135,
+        LeveledSpaceCells = 136,
+        SpeechChallenges = 137,
+        AimAssistPoses = 138,
+        VolumetricLightings = 139,
+        SurfaceBlocks = 140,
+        SurfacePatternConfigs = 141,
+        SurfacePatterns = 142,
+        SurfaceTrees = 143,
+        PlanetContentManagerTrees = 144,
+        BoneModifiers = 145,
+        SnapTemplateBehaviors = 146,
+        Planets = 147,
+        ConditionRecords = 148,
+        PlanetContentManagerBranchNodes = 149,
+        PlanetContentManagerContentNodes = 150,
+        Stars = 151,
+        WWiseEventDatas = 152,
+        ResearchProjects = 153,
+        AimOpticalSightMarkers = 154,
+        AmbienceSets = 155,
+        WeaponBarrelModels = 156,
+        SurfacePatternStyles = 157,
+        LayeredMaterialSwaps = 158,
+        ForceDatas = 159,
+        TerminalMenus = 160,
+        EffectSequences = 161,
+        SecondaryDamageLists = 162,
+        MaterialPaths = 163,
+        Clouds = 164,
+        FogVolumes = 165,
+        WWiseKeywordMappings = 166,
+        LegendaryItems = 167,
+        ParticleSystemDefineCollisions = 168,
+        SunPresets = 169,
+        PhotoModeFeatures = 170,
+        GameplayOptions = 171,
+        GameplayOptionsGroups = 172,
+        TimeOfDays = 173,
+        ActorValueModulations = 174,
+        Challenges = 175,
+        FacialExpressions = 176,
+        PERS = 177,
+        GravityWielderEffectDatas = 178,
     }
     #endregion
 
@@ -10332,9 +10383,9 @@ namespace Mutagen.Bethesda.Starfield
 
         public static ProtocolKey ProtocolKey => ProtocolDefinition_Starfield.ProtocolKey;
 
-        public const ushort AdditionalFieldCount = 178;
+        public const ushort AdditionalFieldCount = 179;
 
-        public const ushort FieldCount = 178;
+        public const ushort FieldCount = 179;
 
         public static readonly Type MaskType = typeof(StarfieldMod.Mask<>);
 
@@ -10502,6 +10553,7 @@ namespace Mutagen.Bethesda.Starfield
             item.StoryManagerEventNodes.Clear();
             item.MusicTracks.Clear();
             item.EquipTypes.Clear();
+            item.AssociationTypes.Clear();
             item.Outfits.Clear();
             item.ArtObjects.Clear();
             item.MovementTypes.Clear();
@@ -10675,6 +10727,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.StoryManagerEventNodes.RemapLinks(mapping);
             obj.MusicTracks.RemapLinks(mapping);
             obj.EquipTypes.RemapLinks(mapping);
+            obj.AssociationTypes.RemapLinks(mapping);
             obj.Outfits.RemapLinks(mapping);
             obj.ArtObjects.RemapLinks(mapping);
             obj.CollisionLayers.RemapLinks(mapping);
@@ -10896,6 +10949,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.StoryManagerEventNodes.Remove(keys);
             obj.MusicTracks.Remove(keys);
             obj.EquipTypes.Remove(keys);
+            obj.AssociationTypes.Remove(keys);
             obj.Outfits.Remove(keys);
             obj.ArtObjects.Remove(keys);
             obj.MovementTypes.Remove(keys);
@@ -11210,6 +11264,14 @@ namespace Mutagen.Bethesda.Starfield
                 case "IArtObject":
                 case "IArtObjectInternal":
                     obj.ArtObjects.Remove(
+                        type: type,
+                        keys: keys);
+                    break;
+                case "AssociationType":
+                case "IAssociationTypeGetter":
+                case "IAssociationType":
+                case "IAssociationTypeInternal":
+                    obj.AssociationTypes.Remove(
                         type: type,
                         keys: keys);
                     break;
@@ -13304,6 +13366,13 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
+            if (obj.AssociationTypes is IAssetLinkContainer AssociationTypeslinkCont)
+            {
+                foreach (var item in AssociationTypeslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
             if (obj.ArtObjects is IAssetLinkContainer ArtObjectslinkCont)
             {
                 foreach (var item in ArtObjectslinkCont.EnumerateListedAssetLinks(iterateNestedRecords))
@@ -13543,6 +13612,7 @@ namespace Mutagen.Bethesda.Starfield
             obj.MaterialTypes.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Impacts.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.ArmorAddons.RemapAssetLinks(mapping, queryCategories, linkCache);
+            obj.AssociationTypes.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.ArtObjects.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.ReferenceGroups.RemapAssetLinks(mapping, queryCategories, linkCache);
             obj.Layers.RemapAssetLinks(mapping, queryCategories, linkCache);
@@ -13715,6 +13785,7 @@ namespace Mutagen.Bethesda.Starfield
             ret.StoryManagerEventNodes = MaskItemExt.Factory(item.StoryManagerEventNodes.GetEqualsMask(rhs.StoryManagerEventNodes, include), include);
             ret.MusicTracks = MaskItemExt.Factory(item.MusicTracks.GetEqualsMask(rhs.MusicTracks, include), include);
             ret.EquipTypes = MaskItemExt.Factory(item.EquipTypes.GetEqualsMask(rhs.EquipTypes, include), include);
+            ret.AssociationTypes = MaskItemExt.Factory(item.AssociationTypes.GetEqualsMask(rhs.AssociationTypes, include), include);
             ret.Outfits = MaskItemExt.Factory(item.Outfits.GetEqualsMask(rhs.Outfits, include), include);
             ret.ArtObjects = MaskItemExt.Factory(item.ArtObjects.GetEqualsMask(rhs.ArtObjects, include), include);
             ret.MovementTypes = MaskItemExt.Factory(item.MovementTypes.GetEqualsMask(rhs.MovementTypes, include), include);
@@ -14245,6 +14316,10 @@ namespace Mutagen.Bethesda.Starfield
             if (printMask?.EquipTypes?.Overall ?? true)
             {
                 item.EquipTypes?.Print(sb, "EquipTypes");
+            }
+            if (printMask?.AssociationTypes?.Overall ?? true)
+            {
+                item.AssociationTypes?.Print(sb, "AssociationTypes");
             }
             if (printMask?.Outfits?.Overall ?? true)
             {
@@ -15379,6 +15454,14 @@ namespace Mutagen.Bethesda.Starfield
                 }
                 else if (!isEquipTypesEqual) return false;
             }
+            if ((equalsMask?.GetShouldTranslate((int)StarfieldMod_FieldIndex.AssociationTypes) ?? true))
+            {
+                if (EqualsMaskHelper.RefEquality(lhs.AssociationTypes, rhs.AssociationTypes, out var lhsAssociationTypes, out var rhsAssociationTypes, out var isAssociationTypesEqual))
+                {
+                    if (!object.Equals(lhsAssociationTypes, rhsAssociationTypes)) return false;
+                }
+                else if (!isAssociationTypesEqual) return false;
+            }
             if ((equalsMask?.GetShouldTranslate((int)StarfieldMod_FieldIndex.Outfits) ?? true))
             {
                 if (EqualsMaskHelper.RefEquality(lhs.Outfits, rhs.Outfits, out var lhsOutfits, out var rhsOutfits, out var isOutfitsEqual))
@@ -16088,6 +16171,7 @@ namespace Mutagen.Bethesda.Starfield
             hash.Add(item.StoryManagerEventNodes);
             hash.Add(item.MusicTracks);
             hash.Add(item.EquipTypes);
+            hash.Add(item.AssociationTypes);
             hash.Add(item.Outfits);
             hash.Add(item.ArtObjects);
             hash.Add(item.MovementTypes);
@@ -16710,6 +16794,11 @@ namespace Mutagen.Bethesda.Starfield
                 case "IEquipType":
                 case "IEquipTypeInternal":
                     return obj.EquipTypes;
+                case "AssociationType":
+                case "IAssociationTypeGetter":
+                case "IAssociationType":
+                case "IAssociationTypeInternal":
+                    return obj.AssociationTypes;
                 case "Outfit":
                 case "IOutfitGetter":
                 case "IOutfit":
@@ -17130,7 +17219,7 @@ namespace Mutagen.Bethesda.Starfield
                 mod: item,
                 modHeader: item.ModHeader.DeepCopy(),
                 modKey: modKey);
-            Stream[] outputStreams = new Stream[177];
+            Stream[] outputStreams = new Stream[178];
             List<Action> toDo = new List<Action>();
             toDo.Add(() => WriteGroupParallel(item.GameSettings, 0, outputStreams, writer.MetaData, param.Parallel));
             toDo.Add(() => WriteGroupParallel(item.Keywords, 1, outputStreams, writer.MetaData, param.Parallel));
@@ -17234,81 +17323,82 @@ namespace Mutagen.Bethesda.Starfield
             toDo.Add(() => WriteGroupParallel(item.StoryManagerEventNodes, 99, outputStreams, writer.MetaData, param.Parallel));
             toDo.Add(() => WriteGroupParallel(item.MusicTracks, 100, outputStreams, writer.MetaData, param.Parallel));
             toDo.Add(() => WriteGroupParallel(item.EquipTypes, 101, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.Outfits, 102, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.ArtObjects, 103, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.MovementTypes, 104, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.CollisionLayers, 105, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.Colors, 106, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.ReverbParameters, 107, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.ReferenceGroups, 108, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.AimModels, 109, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.AimAssistModels, 110, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.MeleeAimAssistModels, 111, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.Layers, 112, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.ConstructibleObjects, 113, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.ObjectModifications, 114, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.Zooms, 115, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.InstanceNamingRules, 116, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.SoundKeywordMappings, 117, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.AttractionRules, 118, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.SceneCollections, 119, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.AnimationSoundTagSets, 120, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.Resources, 121, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.Biomes, 122, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.NavigationMeshObstacleCoverManagers, 123, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.LensFlares, 124, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.ObjectVisibilityManagers, 125, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.SnapTemplateNodes, 126, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.SnapTemplates, 127, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.GroundCovers, 128, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.MorphableObjects, 129, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.Traversals, 130, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.ResourceGenerationData, 131, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.ObjectSwaps, 132, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.Atmospheres, 133, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.LeveledSpaceCells, 134, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.SpeechChallenges, 135, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.AimAssistPoses, 136, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.VolumetricLightings, 137, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.SurfaceBlocks, 138, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.SurfacePatternConfigs, 139, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.SurfacePatterns, 140, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.SurfaceTrees, 141, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.PlanetContentManagerTrees, 142, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.BoneModifiers, 143, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.SnapTemplateBehaviors, 144, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.Planets, 145, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.ConditionRecords, 146, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.PlanetContentManagerBranchNodes, 147, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.PlanetContentManagerContentNodes, 148, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.Stars, 149, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.WWiseEventDatas, 150, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.ResearchProjects, 151, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.AimOpticalSightMarkers, 152, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.AmbienceSets, 153, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.WeaponBarrelModels, 154, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.SurfacePatternStyles, 155, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.LayeredMaterialSwaps, 156, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.ForceDatas, 157, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.TerminalMenus, 158, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.EffectSequences, 159, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.SecondaryDamageLists, 160, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.MaterialPaths, 161, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.Clouds, 162, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.FogVolumes, 163, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.WWiseKeywordMappings, 164, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.LegendaryItems, 165, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.ParticleSystemDefineCollisions, 166, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.SunPresets, 167, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.PhotoModeFeatures, 168, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.GameplayOptions, 169, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.GameplayOptionsGroups, 170, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.TimeOfDays, 171, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.ActorValueModulations, 172, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.Challenges, 173, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.FacialExpressions, 174, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.PERS, 175, outputStreams, writer.MetaData, param.Parallel));
-            toDo.Add(() => WriteGroupParallel(item.GravityWielderEffectDatas, 176, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.AssociationTypes, 102, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.Outfits, 103, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.ArtObjects, 104, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.MovementTypes, 105, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.CollisionLayers, 106, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.Colors, 107, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.ReverbParameters, 108, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.ReferenceGroups, 109, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.AimModels, 110, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.AimAssistModels, 111, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.MeleeAimAssistModels, 112, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.Layers, 113, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.ConstructibleObjects, 114, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.ObjectModifications, 115, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.Zooms, 116, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.InstanceNamingRules, 117, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.SoundKeywordMappings, 118, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.AttractionRules, 119, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.SceneCollections, 120, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.AnimationSoundTagSets, 121, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.Resources, 122, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.Biomes, 123, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.NavigationMeshObstacleCoverManagers, 124, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.LensFlares, 125, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.ObjectVisibilityManagers, 126, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.SnapTemplateNodes, 127, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.SnapTemplates, 128, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.GroundCovers, 129, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.MorphableObjects, 130, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.Traversals, 131, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.ResourceGenerationData, 132, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.ObjectSwaps, 133, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.Atmospheres, 134, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.LeveledSpaceCells, 135, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.SpeechChallenges, 136, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.AimAssistPoses, 137, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.VolumetricLightings, 138, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.SurfaceBlocks, 139, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.SurfacePatternConfigs, 140, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.SurfacePatterns, 141, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.SurfaceTrees, 142, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.PlanetContentManagerTrees, 143, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.BoneModifiers, 144, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.SnapTemplateBehaviors, 145, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.Planets, 146, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.ConditionRecords, 147, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.PlanetContentManagerBranchNodes, 148, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.PlanetContentManagerContentNodes, 149, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.Stars, 150, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.WWiseEventDatas, 151, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.ResearchProjects, 152, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.AimOpticalSightMarkers, 153, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.AmbienceSets, 154, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.WeaponBarrelModels, 155, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.SurfacePatternStyles, 156, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.LayeredMaterialSwaps, 157, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.ForceDatas, 158, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.TerminalMenus, 159, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.EffectSequences, 160, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.SecondaryDamageLists, 161, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.MaterialPaths, 162, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.Clouds, 163, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.FogVolumes, 164, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.WWiseKeywordMappings, 165, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.LegendaryItems, 166, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.ParticleSystemDefineCollisions, 167, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.SunPresets, 168, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.PhotoModeFeatures, 169, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.GameplayOptions, 170, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.GameplayOptionsGroups, 171, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.TimeOfDays, 172, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.ActorValueModulations, 173, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.Challenges, 174, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.FacialExpressions, 175, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.PERS, 176, outputStreams, writer.MetaData, param.Parallel));
+            toDo.Add(() => WriteGroupParallel(item.GravityWielderEffectDatas, 177, outputStreams, writer.MetaData, param.Parallel));
             Parallel.Invoke(param.Parallel.ParallelOptions, toDo.ToArray());
             PluginUtilityTranslation.CompileStreamsInto(
                 outputStreams.WhereNotNull(),
@@ -17456,6 +17546,7 @@ namespace Mutagen.Bethesda.Starfield
             count += item.StoryManagerEventNodes.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.MusicTracks.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.EquipTypes.RecordCache.Count > 0 ? 1 : default(uint);
+            count += item.AssociationTypes.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.Outfits.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.ArtObjects.RecordCache.Count > 0 ? 1 : default(uint);
             count += item.MovementTypes.RecordCache.Count > 0 ? 1 : default(uint);
@@ -17955,6 +18046,13 @@ namespace Mutagen.Bethesda.Starfield
             foreach (var item in obj.EquipTypes.EnumerateFormLinks(iterateNestedRecords))
             {
                 yield return item;
+            }
+            if (obj.AssociationTypes is IFormLinkContainerGetter AssociationTypeslinkCont)
+            {
+                foreach (var item in AssociationTypeslinkCont.EnumerateFormLinks(iterateNestedRecords))
+                {
+                    yield return item;
+                }
             }
             foreach (var item in obj.Outfits.EnumerateFormLinks(iterateNestedRecords))
             {
@@ -18659,6 +18757,10 @@ namespace Mutagen.Bethesda.Starfield
             {
                 yield return item;
             }
+            foreach (var item in obj.AssociationTypes.EnumerateMajorRecords())
+            {
+                yield return item;
+            }
             foreach (var item in obj.Outfits.EnumerateMajorRecords())
             {
                 yield return item;
@@ -19190,6 +19292,15 @@ namespace Mutagen.Bethesda.Starfield
                 case "IArtObject":
                 case "IArtObjectInternal":
                     foreach (var item in obj.ArtObjects.EnumerateMajorRecords(type, throwIfUnknown: throwIfUnknown))
+                    {
+                        yield return item;
+                    }
+                    yield break;
+                case "AssociationType":
+                case "IAssociationTypeGetter":
+                case "IAssociationType":
+                case "IAssociationTypeInternal":
+                    foreach (var item in obj.AssociationTypes.EnumerateMajorRecords(type, throwIfUnknown: throwIfUnknown))
                     {
                         yield return item;
                     }
@@ -20887,6 +20998,15 @@ namespace Mutagen.Bethesda.Starfield
                 modKey: obj.ModKey,
                 group: (m) => m.ArtObjects,
                 groupGetter: (m) => m.ArtObjects))
+            {
+                yield return item;
+            }
+            foreach (var item in InterfaceEnumerationHelper.EnumerateGroupContexts<IStarfieldMod, IStarfieldModGetter, AssociationType, IAssociationTypeGetter>(
+                srcGroup: obj.AssociationTypes,
+                type: typeof(IAssociationTypeGetter),
+                modKey: obj.ModKey,
+                group: (m) => m.AssociationTypes,
+                groupGetter: (m) => m.AssociationTypes))
             {
                 yield return item;
             }
@@ -22658,6 +22778,20 @@ namespace Mutagen.Bethesda.Starfield
                         modKey: obj.ModKey,
                         group: (m) => m.ArtObjects,
                         groupGetter: (m) => m.ArtObjects))
+                    {
+                        yield return item;
+                    }
+                    yield break;
+                case "AssociationType":
+                case "IAssociationTypeGetter":
+                case "IAssociationType":
+                case "IAssociationTypeInternal":
+                    foreach (var item in InterfaceEnumerationHelper.EnumerateGroupContexts<IStarfieldMod, IStarfieldModGetter, AssociationType, IAssociationTypeGetter>(
+                        srcGroup: obj.AssociationTypes,
+                        type: type,
+                        modKey: obj.ModKey,
+                        group: (m) => m.AssociationTypes,
+                        groupGetter: (m) => m.AssociationTypes))
                     {
                         yield return item;
                     }
@@ -25463,6 +25597,13 @@ namespace Mutagen.Bethesda.Starfield
                     yield return item;
                 }
             }
+            if (obj.AssociationTypes is IAssetLinkContainerGetter AssociationTypeslinkCont)
+            {
+                foreach (var item in AssociationTypeslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
+                {
+                    yield return item;
+                }
+            }
             if (obj.ArtObjects is IAssetLinkContainerGetter ArtObjectslinkCont)
             {
                 foreach (var item in ArtObjectslinkCont.EnumerateAssetLinks(queryCategories: queryCategories, linkCache: linkCache, assetType: assetType, iterateNestedRecords: iterateNestedRecords))
@@ -27706,6 +27847,26 @@ namespace Mutagen.Bethesda.Starfield
                     errorMask?.PopIndex();
                 }
             }
+            if ((copyMask?.GetShouldTranslate((int)StarfieldMod_FieldIndex.AssociationTypes) ?? true))
+            {
+                errorMask?.PushIndex((int)StarfieldMod_FieldIndex.AssociationTypes);
+                try
+                {
+                    item.AssociationTypes.DeepCopyIn(
+                        rhs: rhs.AssociationTypes,
+                        errorMask: errorMask,
+                        copyMask: copyMask?.GetSubCrystal((int)StarfieldMod_FieldIndex.AssociationTypes));
+                }
+                catch (Exception ex)
+                when (errorMask != null)
+                {
+                    errorMask.ReportException(ex);
+                }
+                finally
+                {
+                    errorMask?.PopIndex();
+                }
+            }
             if ((copyMask?.GetShouldTranslate((int)StarfieldMod_FieldIndex.Outfits) ?? true))
             {
                 errorMask?.PushIndex((int)StarfieldMod_FieldIndex.Outfits);
@@ -29411,6 +29572,7 @@ namespace Mutagen.Bethesda.Starfield
         public bool StoryManagerEventNodes;
         public bool MusicTracks;
         public bool EquipTypes;
+        public bool AssociationTypes;
         public bool Outfits;
         public bool ArtObjects;
         public bool MovementTypes;
@@ -29593,6 +29755,7 @@ namespace Mutagen.Bethesda.Starfield
             StoryManagerEventNodes = defaultValue;
             MusicTracks = defaultValue;
             EquipTypes = defaultValue;
+            AssociationTypes = defaultValue;
             Outfits = defaultValue;
             ArtObjects = defaultValue;
             MovementTypes = defaultValue;
@@ -30853,6 +31016,17 @@ namespace Mutagen.Bethesda.Starfield
                 {
                     ((StarfieldGroupBinaryWriteTranslation)((IBinaryItem)EquipTypesItem).BinaryWriteTranslator).Write<IEquipTypeGetter>(
                         item: EquipTypesItem,
+                        writer: writer,
+                        translationParams: translationParams);
+                }
+            }
+            if (importMask?.AssociationTypes ?? true)
+            {
+                var AssociationTypesItem = item.AssociationTypes;
+                if (AssociationTypesItem.RecordCache.Count > 0)
+                {
+                    ((StarfieldGroupBinaryWriteTranslation)((IBinaryItem)AssociationTypesItem).BinaryWriteTranslator).Write<IAssociationTypeGetter>(
+                        item: AssociationTypesItem,
                         writer: writer,
                         translationParams: translationParams);
                 }
@@ -33180,6 +33354,20 @@ namespace Mutagen.Bethesda.Starfield
                     }
                     return (int)StarfieldMod_FieldIndex.EquipTypes;
                 }
+                case RecordTypeInts.ASTP:
+                {
+                    if (importMask?.AssociationTypes ?? true)
+                    {
+                        item.AssociationTypes.CopyInFromBinary(
+                            frame: frame,
+                            translationParams: null);
+                    }
+                    else
+                    {
+                        frame.Position += contentLength;
+                    }
+                    return (int)StarfieldMod_FieldIndex.AssociationTypes;
+                }
                 case RecordTypeInts.OTFT:
                 {
                     if (importMask?.Outfits ?? true)
@@ -34907,6 +35095,11 @@ namespace Mutagen.Bethesda.Starfield
         private IStarfieldGroupGetter<IEquipTypeGetter>? _EquipTypes => _EquipTypesLocations != null ? StarfieldGroupBinaryOverlay<IEquipTypeGetter>.StarfieldGroupFactory(_stream, _EquipTypesLocations, _package) : default;
         public IStarfieldGroupGetter<IEquipTypeGetter> EquipTypes => _EquipTypes ?? new StarfieldGroup<EquipType>(this);
         #endregion
+        #region AssociationTypes
+        private List<RangeInt64>? _AssociationTypesLocations;
+        private IStarfieldGroupGetter<IAssociationTypeGetter>? _AssociationTypes => _AssociationTypesLocations != null ? StarfieldGroupBinaryOverlay<IAssociationTypeGetter>.StarfieldGroupFactory(_stream, _AssociationTypesLocations, _package) : default;
+        public IStarfieldGroupGetter<IAssociationTypeGetter> AssociationTypes => _AssociationTypes ?? new StarfieldGroup<AssociationType>(this);
+        #endregion
         #region Outfits
         private List<RangeInt64>? _OutfitsLocations;
         private IStarfieldGroupGetter<IOutfitGetter>? _Outfits => _OutfitsLocations != null ? StarfieldGroupBinaryOverlay<IOutfitGetter>.StarfieldGroupFactory(_stream, _OutfitsLocations, _package) : default;
@@ -35976,6 +36169,12 @@ namespace Mutagen.Bethesda.Starfield
                     _EquipTypesLocations ??= new();
                     _EquipTypesLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
                     return (int)StarfieldMod_FieldIndex.EquipTypes;
+                }
+                case RecordTypeInts.ASTP:
+                {
+                    _AssociationTypesLocations ??= new();
+                    _AssociationTypesLocations.Add(new RangeInt64((stream.Position - offset), finalPos - offset));
+                    return (int)StarfieldMod_FieldIndex.AssociationTypes;
                 }
                 case RecordTypeInts.OTFT:
                 {

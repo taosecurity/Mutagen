@@ -75,6 +75,7 @@ internal class ProtocolDefinition_Starfield : IProtocolRegistration
             ArmorSwitch_Registration.Instance,
             ArtObject_Registration.Instance,
             ASceneAction_Registration.Instance,
+            AssociationType_Registration.Instance,
             AStoryManagerNode_Registration.Instance,
             ATerminalMenuItemTarget_Registration.Instance,
             Atmosphere_Registration.Instance,

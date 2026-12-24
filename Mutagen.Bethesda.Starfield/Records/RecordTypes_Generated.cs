@@ -147,6 +147,7 @@ public partial class RecordTypes
     public static readonly RecordType ASSA = new(0x41535341);
     public static readonly RecordType ASSI = new(0x49535341);
     public static readonly RecordType ASSU = new(0x55535341);
+    public static readonly RecordType ASTP = new(0x50545341);
     public static readonly RecordType ATAC = new(0x43415441);
     public static readonly RecordType ATAF = new(0x46415441);
     public static readonly RecordType ATAN = new(0x4E415441);
@@ -387,6 +388,7 @@ public partial class RecordTypes
     public static readonly RecordType FBDS = new(0x53444246);
     public static readonly RecordType FBOL = new(0x4C4F4246);
     public static readonly RecordType FBUR = new(0x52554246);
+    public static readonly RecordType FCHT = new(0x54484346);
     public static readonly RecordType FCTF = new(0x46544346);
     public static readonly RecordType FCTP = new(0x50544346);
     public static readonly RecordType FDSI = new(0x49534446);
@@ -436,6 +438,7 @@ public partial class RecordTypes
     public static readonly RecordType FOGV = new(0x56474F46);
     public static readonly RecordType FORC = new(0x43524F46);
     public static readonly RecordType FORF = new(0x46524F46);
+    public static readonly RecordType FPRT = new(0x54525046);
     public static readonly RecordType FREP = new(0x50455246);
     public static readonly RecordType FRJT = new(0x544A5246);
     public static readonly RecordType FSTP = new(0x50545346);
@@ -603,6 +606,7 @@ public partial class RecordTypes
     public static readonly RecordType MAGF = new(0x4647414D);
     public static readonly RecordType MAST = new(0x5453414D);
     public static readonly RecordType MATT = new(0x5454414D);
+    public static readonly RecordType MCHT = new(0x5448434D);
     public static readonly RecordType MCO2 = new(0x324F434D);
     public static readonly RecordType MCQP = new(0x5051434D);
     public static readonly RecordType MDOB = new(0x424F444D);
@@ -645,6 +649,7 @@ public partial class RecordTypes
     public static readonly RecordType MPCD = new(0x4443504D);
     public static readonly RecordType MPGM = new(0x4D47504D);
     public static readonly RecordType MPGN = new(0x4E47504D);
+    public static readonly RecordType MPRT = new(0x5452504D);
     public static readonly RecordType MREF = new(0x4645524D);
     public static readonly RecordType MRPH = new(0x4850524D);
     public static readonly RecordType MRSV = new(0x5653524D);

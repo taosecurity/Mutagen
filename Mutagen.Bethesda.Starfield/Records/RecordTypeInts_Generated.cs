@@ -145,6 +145,7 @@ public partial class RecordTypeInts
     public const int ASSA = 0x41535341;
     public const int ASSI = 0x49535341;
     public const int ASSU = 0x55535341;
+    public const int ASTP = 0x50545341;
     public const int ATAC = 0x43415441;
     public const int ATAF = 0x46415441;
     public const int ATAN = 0x4E415441;
@@ -385,6 +386,7 @@ public partial class RecordTypeInts
     public const int FBDS = 0x53444246;
     public const int FBOL = 0x4C4F4246;
     public const int FBUR = 0x52554246;
+    public const int FCHT = 0x54484346;
     public const int FCTF = 0x46544346;
     public const int FCTP = 0x50544346;
     public const int FDSI = 0x49534446;
@@ -434,6 +436,7 @@ public partial class RecordTypeInts
     public const int FOGV = 0x56474F46;
     public const int FORC = 0x43524F46;
     public const int FORF = 0x46524F46;
+    public const int FPRT = 0x54525046;
     public const int FREP = 0x50455246;
     public const int FRJT = 0x544A5246;
     public const int FSTP = 0x50545346;
@@ -601,6 +604,7 @@ public partial class RecordTypeInts
     public const int MAGF = 0x4647414D;
     public const int MAST = 0x5453414D;
     public const int MATT = 0x5454414D;
+    public const int MCHT = 0x5448434D;
     public const int MCO2 = 0x324F434D;
     public const int MCQP = 0x5051434D;
     public const int MDOB = 0x424F444D;
@@ -643,6 +647,7 @@ public partial class RecordTypeInts
     public const int MPCD = 0x4443504D;
     public const int MPGM = 0x4D47504D;
     public const int MPGN = 0x4E47504D;
+    public const int MPRT = 0x5452504D;
     public const int MREF = 0x4645524D;
     public const int MRPH = 0x4850524D;
     public const int MRSV = 0x5653524D;

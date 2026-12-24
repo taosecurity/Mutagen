@@ -40,6 +40,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - ArmorAddon
 - ArmorModification
 - ArtObject
+- AssociationType
 - AttractionRule
 - BendableSpline
 - BiomeMarker
@@ -439,6 +440,7 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - ArmorAddon
 - ArmorModification
 - ArtObject
+- AssociationType
 - AttractionRule
 - BendableSpline
 - BiomeMarker
@@ -618,6 +620,9 @@ Functions can then be written that take in `INamed`, allowing any record that ha
 - IScripted
 ### ASceneAction
 - INamed
+### AssociationType
+- IHaveVirtualMachineAdapter
+- IScripted
 ### AttractionRule
 - IHaveVirtualMachineAdapter
 - IScripted
